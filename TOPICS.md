@@ -1,36 +1,117 @@
 # Topic index
 
-Find a topic → jump straight to the day I learned it. New topics are added at every wrap-up.
+Every topic I've learned → the concept page section → the day I learned it.
+Concept pages hold the full explanation; day logs show what I did that day.
 
-## Architecture, buses & memory
-
-| Topic | Learned on |
-|---|---|
-| Cortex-M4 buses: I-Code, D-Code, S-Bus | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md#the-three-cpu-buses-i-code-d-code-s-bus) |
-| The address decides the bus (`…FC` vs `…FF`) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md#the-address-decides-the-bus) |
-| F446 memory map: Flash, SRAM, APB1 / APB2 / AHB1 / AHB2 | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md#f446-memory-map-the-addresses-that-matter) |
-| AHB vs APB, bus clocks 180 / 90 / 45 MHz | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md#ahb-vs-apb-highway-and-city-roads) |
-| Memory remap: SRAM at `0x0000_0000`, boot pins, SYSCFG_MEMRMP | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md#instructions-from-sram-over-i-code-memory-remap) |
-| Bus matrix: masters, slaves, round-robin (AN4031) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md#bus-matrix-masters-slaves-traffic-lights) |
-| Reading the bus-matrix figure (the dots) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md#reading-the-bus-matrix-figure-the-dots) |
-| I-Bus vs I-Code, D-Bus vs D-Code | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md#i-bus-vs-i-code-d-bus-vs-d-code) |
-| Bus width: 32-bit AHB-Lite | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md#bus-width-32-bits) |
-
-## Clocks & RCC
+## [My board, the documents, and how to study embedded](concepts/00-board-docs-and-method/README.md)
 
 | Topic | Learned on |
 |---|---|
-| Peripheral clock enable: the right RCC register for each bus | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md#why-the-bus-matters-in-my-code) |
+| [Documents for my board](concepts/00-board-docs-and-method/README.md#documents-for-my-board) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md) |
+| [Datasheet vs reference manual](concepts/00-board-docs-and-method/README.md#datasheet-vs-reference-manual) | [2026-11-09](days/2026-11-09_clocks-hsi-hse-pll/README.md) |
+| [PA8 is a name, not a pin number](concepts/00-board-docs-and-method/README.md#pa8-is-a-name-not-a-pin-number) | [2026-11-09](days/2026-11-09_clocks-hsi-hse-pll/README.md) |
+| [Study method: why MCUs feel hard](concepts/00-board-docs-and-method/README.md#study-method-why-mcus-feel-hard) | [2026-11-09](days/2026-11-09_clocks-hsi-hse-pll/README.md) |
+| [Video: what a HAL really is](concepts/00-board-docs-and-method/README.md#video-what-a-hal-really-is) | [2026-11-09](days/2026-11-09_clocks-hsi-hse-pll/README.md) |
 
-## Docs & tools
-
-| Topic | Learned on |
-|---|---|
-| Which document for what: RM0390 / datasheet / UM1724 / AN4031 | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md#documents-for-my-board) |
-
-## Quizzes
+## [MCU bus interfaces and the bus matrix](concepts/01-bus-interfaces/README.md)
 
 | Topic | Learned on |
 |---|---|
-| FastBit bus-interfaces quiz (15 questions) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md#fastbit-quiz-all-15-questions) |
-| Revision quiz: buses | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md#revision-quiz) |
+| [The three CPU buses: I-Code, D-Code, S-Bus](concepts/01-bus-interfaces/README.md#the-three-cpu-buses-i-code-d-code-s-bus) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md) |
+| [The address decides the bus](concepts/01-bus-interfaces/README.md#the-address-decides-the-bus) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md) |
+| [F446 memory map: the addresses that matter](concepts/01-bus-interfaces/README.md#f446-memory-map-the-addresses-that-matter) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md) |
+| [AHB vs APB: highway and city roads](concepts/01-bus-interfaces/README.md#ahb-vs-apb-highway-and-city-roads) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md) |
+| [Why the bus matters in my code](concepts/01-bus-interfaces/README.md#why-the-bus-matters-in-my-code) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md) |
+| [Instructions from SRAM over I-Code? (memory remap)](concepts/01-bus-interfaces/README.md#instructions-from-sram-over-i-code-memory-remap) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md) |
+| [Bus matrix: masters, slaves, traffic lights](concepts/01-bus-interfaces/README.md#bus-matrix-masters-slaves-traffic-lights) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md) |
+| [Reading the bus-matrix figure (the dots)](concepts/01-bus-interfaces/README.md#reading-the-bus-matrix-figure-the-dots) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md) |
+| [I-Bus vs I-Code, D-Bus vs D-Code](concepts/01-bus-interfaces/README.md#i-bus-vs-i-code-d-bus-vs-d-code) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md) |
+| [Bus width: 32 bits](concepts/01-bus-interfaces/README.md#bus-width-32-bits) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md) |
+| [FastBit quiz: all 15 questions](concepts/01-bus-interfaces/README.md#fastbit-quiz-all-15-questions) | [2026-11-02](days/2026-11-02_bus-interfaces-bus-matrix/README.md) |
+
+## [MCU clocks: HSI, HSE, PLL, the clock tree and MCO](concepts/02-clocks/README.md)
+
+| Topic | Learned on |
+|---|---|
+| [What a clock is and why the MCU needs one](concepts/02-clocks/README.md#what-a-clock-is-and-why-the-mcu-needs-one) | [2026-11-09](days/2026-11-09_clocks-hsi-hse-pll/README.md) |
+| [The three main clock sources: HSI, HSE, PLL](concepts/02-clocks/README.md#the-three-main-clock-sources-hsi-hse-pll) | [2026-11-09](days/2026-11-09_clocks-hsi-hse-pll/README.md) |
+| [Slow clocks: LSE and LSI](concepts/02-clocks/README.md#slow-clocks-lse-and-lsi) | [2026-11-09](days/2026-11-09_clocks-hsi-hse-pll/README.md) |
+| [Nucleo HSE: where the 8 MHz really comes from](concepts/02-clocks/README.md#nucleo-hse-where-the-8-mhz-really-comes-from) | [2026-11-09](days/2026-11-09_clocks-hsi-hse-pll/README.md) |
+| [8 MHz vs 32.768 kHz: two different jobs](concepts/02-clocks/README.md#8-mhz-vs-32768-khz-two-different-jobs) | [2026-11-09](days/2026-11-09_clocks-hsi-hse-pll/README.md) |
+| [The clock tree after reset](concepts/02-clocks/README.md#the-clock-tree-after-reset) | [2026-11-09](days/2026-11-09_clocks-hsi-hse-pll/README.md) |
+| [PLL example: boosting 16 MHz to 100 MHz](concepts/02-clocks/README.md#pll-example-boosting-16-mhz-to-100-mhz) | [2026-11-09](days/2026-11-09_clocks-hsi-hse-pll/README.md) |
+| [Bus prescalers and the timer x2 rule](concepts/02-clocks/README.md#bus-prescalers-and-the-timer-x2-rule) | [2026-11-09](days/2026-11-09_clocks-hsi-hse-pll/README.md) |
+| [Exercise 2: send HSI out on PA8 with MCO1](concepts/02-clocks/README.md#exercise-2-send-hsi-out-on-pa8-with-mco1) | [2026-11-09](days/2026-11-09_clocks-hsi-hse-pll/README.md) |
+| [The MCO1PRE trap: 0xx means no division](concepts/02-clocks/README.md#the-mco1pre-trap-0xx-means-no-division) | [2026-11-10](days/2026-11-10_logic-analyzer-hsi-mco-code/README.md) |
+| [HSE on the Nucleo: the bypass trap](concepts/02-clocks/README.md#hse-on-the-nucleo-the-bypass-trap) | [2026-11-10](days/2026-11-10_logic-analyzer-hsi-mco-code/README.md) |
+
+## [Logic analyzer, sample rate and aliasing](concepts/03-logic-analyzer/README.md)
+
+| Topic | Learned on |
+|---|---|
+| [Logic analyzer: what it is](concepts/03-logic-analyzer/README.md#logic-analyzer-what-it-is) | [2026-11-10](days/2026-11-10_logic-analyzer-hsi-mco-code/README.md) |
+| [Logic analyzer vs oscilloscope](concepts/03-logic-analyzer/README.md#logic-analyzer-vs-oscilloscope) | [2026-11-10](days/2026-11-10_logic-analyzer-hsi-mco-code/README.md) |
+| [Sample rate: the 24 MHz trap](concepts/03-logic-analyzer/README.md#sample-rate-the-24-mhz-trap) | [2026-11-10](days/2026-11-10_logic-analyzer-hsi-mco-code/README.md) |
+| [Aliasing: why 16 MHz looked like 8 MHz](concepts/03-logic-analyzer/README.md#aliasing-why-16-mhz-looked-like-8-mhz) | [2026-11-10](days/2026-11-10_logic-analyzer-hsi-mco-code/README.md) |
+| [PulseView setup for my analyzer](concepts/03-logic-analyzer/README.md#pulseview-setup-for-my-analyzer) | [2026-11-10](days/2026-11-10_logic-analyzer-hsi-mco-code/README.md) |
+
+## [Register programming: the pattern, the names, my first code](concepts/04-register-programming/README.md)
+
+| Topic | Learned on |
+|---|---|
+| [The 5-question pattern for any peripheral](concepts/04-register-programming/README.md#the-5-question-pattern-for-any-peripheral) | [2026-11-10](days/2026-11-10_logic-analyzer-hsi-mco-code/README.md) |
+| [Names decoded: RCC, RCC_CFGR, MCO1](concepts/04-register-programming/README.md#names-decoded-rcc-rcc_cfgr-mco1) | [2026-11-10](days/2026-11-10_logic-analyzer-hsi-mco-code/README.md) |
+| [How do I know which registers to set?](concepts/04-register-programming/README.md#how-do-i-know-which-registers-to-set) | [2026-11-10](days/2026-11-10_logic-analyzer-hsi-mco-code/README.md) |
+| [Exercise 1: clock first, then registers (ADC)](concepts/04-register-programming/README.md#exercise-1-clock-first-then-registers-adc) | [2026-11-09](days/2026-11-09_clocks-hsi-hse-pll/README.md) |
+| [My code: HSI out on PA8](concepts/04-register-programming/README.md#my-code-hsi-out-on-pa8) | [2026-11-10](days/2026-11-10_logic-analyzer-hsi-mco-code/README.md) |
+| [Proof in the debugger (SFR view)](concepts/04-register-programming/README.md#proof-in-the-debugger-sfr-view) | [2026-11-10](days/2026-11-10_logic-analyzer-hsi-mco-code/README.md) |
+
+## [Interrupts: vector table, NVIC, EXTI, SYSCFG](concepts/05-interrupts/README.md)
+
+| Topic | Learned on |
+|---|---|
+| [Interrupt vs polling: why interrupts exist](concepts/05-interrupts/README.md#interrupt-vs-polling-why-interrupts-exist) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
+| [Exception vs interrupt](concepts/05-interrupts/README.md#exception-vs-interrupt) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
+| [The vector table](concepts/05-interrupts/README.md#the-vector-table) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
+| [Finding any IRQ's slot: 0x40 + 4n](concepts/05-interrupts/README.md#finding-any-irqs-slot-0x40--4n) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
+| [Who decides what: ARM vs ST](concepts/05-interrupts/README.md#who-decides-what-arm-vs-st) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
+| [Startup file, weak handlers and the +1 Thumb bit](concepts/05-interrupts/README.md#startup-file-weak-handlers-and-the-1-thumb-bit) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
+| [NVIC: ARM's interrupt manager](concepts/05-interrupts/README.md#nvic-arms-interrupt-manager) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
+| [EXTI: ST's gatekeeper and its 23 lines](concepts/05-interrupts/README.md#exti-sts-gatekeeper-and-its-23-lines) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
+| [Inside one EXTI line: edge, OR, AND, pending](concepts/05-interrupts/README.md#inside-one-exti-line-edge-or-and-pending) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
+| [How GPIO pins reach EXTI: the SYSCFG mux](concepts/05-interrupts/README.md#how-gpio-pins-reach-exti-the-syscfg-mux) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
+| [EXTI registers on the F446](concepts/05-interrupts/README.md#exti-registers-on-the-f446) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
+| [Write 1 to clear: how the pending bit works](concepts/05-interrupts/README.md#write-1-to-clear-how-the-pending-bit-works) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
+| [P1 setup checklist](concepts/05-interrupts/README.md#p1-setup-checklist) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
+
+## [The `volatile` keyword](concepts/06-volatile/README.md)
+
+| Topic | Learned on |
+|---|---|
+| [Volatile: stop the compiler from guessing](concepts/06-volatile/README.md#volatile-stop-the-compiler-from-guessing) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [The instructor's proof in the disassembly](concepts/06-volatile/README.md#the-instructors-proof-in-the-disassembly) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [When to use volatile: the 3 cases](concepts/06-volatile/README.md#when-to-use-volatile-the-3-cases) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [Where the word goes in a pointer](concepts/06-volatile/README.md#where-the-word-goes-in-a-pointer) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [What volatile does NOT do](concepts/06-volatile/README.md#what-volatile-does-not-do) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [Why my HSI code worked without it](concepts/06-volatile/README.md#why-my-hsi-code-worked-without-it) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+
+## [GPIO: what's inside a pin, its modes, and its registers](concepts/07-gpio/README.md)
+
+| Topic | Learned on |
+|---|---|
+| [What makes a pin "general purpose"](concepts/07-gpio/README.md#what-makes-a-pin-general-purpose) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [Behind the scene: buffers and two transistors](concepts/07-gpio/README.md#behind-the-scene-buffers-and-two-transistors) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [Input floating (high-Z): noise and leakage](concepts/07-gpio/README.md#input-floating-high-z-noise-and-leakage) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [Pull-up and pull-down resistors](concepts/07-gpio/README.md#pull-up-and-pull-down-resistors) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [Push-pull output](concepts/07-gpio/README.md#push-pull-output) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [Open-drain output](concepts/07-gpio/README.md#open-drain-output) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [Push-pull or open-drain: which one when](concepts/07-gpio/README.md#push-pull-or-open-drain-which-one-when) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [The real pin structure in the reference manual](concepts/07-gpio/README.md#the-real-pin-structure-in-the-reference-manual) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [Input mode inside the chip](concepts/07-gpio/README.md#input-mode-inside-the-chip) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [Output mode: the input stage stays on](concepts/07-gpio/README.md#output-mode-the-input-stage-stays-on) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [Alternate function mode](concepts/07-gpio/README.md#alternate-function-mode) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [Analog mode and unused pins](concepts/07-gpio/README.md#analog-mode-and-unused-pins) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [GPIO programming structure: one register set per port](concepts/07-gpio/README.md#gpio-programming-structure-one-register-set-per-port) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [Ports and pins on my F446 Nucleo](concepts/07-gpio/README.md#ports-and-pins-on-my-f446-nucleo) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [MODER: the mode register](concepts/07-gpio/README.md#moder-the-mode-register) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [OTYPER: the output type register](concepts/07-gpio/README.md#otyper-the-output-type-register) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |

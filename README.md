@@ -1,9 +1,85 @@
 # Embedded Systems Journey
 
-Daily study log for an embedded + control track on STM32, building toward cars and drones.
-One folder per day, each with its own README: topics covered, concept notes, diagrams, doubts asked, the bug of the day, and a short revision quiz.
+My study log for an embedded + control track on STM32, building toward cars and drones.
+Notes are kept **two ways**: by **concept** (the full explanation, with diagrams) and by **date** (what I did each day, with links into the concepts).
 
 **Author:** Enosh RD · 2026 E&I graduate, BITS Pilani Hyderabad
+
+---
+
+## How to find anything
+
+| I want… | Go to |
+|---|---|
+| to learn or revise a topic properly | **[Concepts](#browse-by-concept)**: one folder per topic, in course order |
+| to see what I did on a given day | **[Days](#browse-by-date)**: one short log per study day |
+| one specific topic, fast | **[TOPICS.md](TOPICS.md)**: every topic → its section → the day I learned it |
+
+Each concept section is stamped with the date I learned it, and each day log links back to the exact sections. Topics learned out of order still land in the right concept folder.
+
+---
+
+## Browse by concept
+
+FastBit MCU1 course order. Board: **NUCLEO-F446RE** (the instructor uses an F407 Discovery; every page calls out the differences).
+
+| # | Concept | What's inside | Diagrams |
+|---|---|---|---|
+| 00 | [My board, the documents, and how to study](concepts/00-board-docs-and-method/README.md) | RM0390 vs datasheet vs UM1724 · PA8 ≠ pin 8 · the clock → pin → feature debug order · what a HAL is | |
+| 01 | [Bus interfaces and the bus matrix](concepts/01-bus-interfaces/README.md) | I-Code / D-Code / S-Bus · AHB vs APB · memory map · bus matrix · 15-question quiz | mermaid |
+| 02 | [Clocks: HSI, HSE, PLL, clock tree, MCO](concepts/02-clocks/README.md) | 3 sources · Nucleo HSE from the ST-LINK (bypass) · prescalers · timer ×2 rule · MCO1PRE trap | clock tree |
+| 03 | [Logic analyzer and aliasing](concepts/03-logic-analyzer/README.md) | sample rate ≠ max signal · why 16 MHz showed as 8 MHz · PulseView setup | aliasing |
+| 04 | [Register programming](concepts/04-register-programming/README.md) | the 5-question pattern · clear-then-set · reading the RM · my HSI → PA8 code + debugger proof | |
+| 05 | [Interrupts: vector table, NVIC, EXTI](concepts/05-interrupts/README.md) | vector table · 0x40 + 4n · weak handlers · NVIC · EXTI lines · SYSCFG mux · write-1-to-clear | button → handler path |
+| 06 | [The `volatile` keyword](concepts/06-volatile/README.md) | why optimized code hangs · the 3 cases · pointer placement · not atomic | |
+| 07 | [GPIO](concepts/07-gpio/README.md) | transistors · floating / pull-up / pull-down · push-pull vs open-drain · real pin structure · input/output/AF/analog · MODER · OTYPER | 5 circuit diagrams |
+
+---
+
+## Browse by date
+
+| Date | What I did | Concepts touched | Log |
+|---|---|---|---|
+| 2026-11-02 | Bus interfaces, bus matrix, AN4031, 15-question quiz | 01 · 00 | [day log](days/2026-11-02_bus-interfaces-bus-matrix/README.md) |
+| 2026-11-09 | Clocks, clock tree, MCO1 theory, ADC clock exercise, HAL video | 02 · 04 · 00 | [day log](days/2026-11-09_clocks-hsi-hse-pll/README.md) |
+| 2026-11-10 | Logic analyzer, aliasing, **wrote and verified my first register code** (HSI → PA8), HSE bypass | 03 · 04 · 02 | [day log](days/2026-11-10_logic-analyzer-hsi-mco-code/README.md) |
+| 2026-12-01 | Vector table, NVIC, EXTI, SYSCFG, pending-bit clearing | 05 | [day log](days/2026-12-01_vector-table-nvic-exti/README.md) |
+| 2026-12-02 | `volatile`, GPIO must-know concepts, GPIO programming structure (section done) | 06 · 07 | [day log](days/2026-12-02_volatile-gpio-must-know/README.md) |
+
+---
+
+## FastBit MCU1 progress
+
+| Course section | Status | Concept |
+|---|---|---|
+| Embedded code debugging tips · MCU memory map | ✅ before this log | |
+| MCU bus interfaces | ✅ | [01](concepts/01-bus-interfaces/README.md) |
+| MCU clocks and details · clock tree | ✅ | [02](concepts/02-clocks/README.md) · [03](concepts/03-logic-analyzer/README.md) · [04](concepts/04-register-programming/README.md) |
+| MCU vector table · interrupt design / NVIC | ✅ | [05](concepts/05-interrupts/README.md) |
+| Importance of "volatile" | ✅ | [06](concepts/06-volatile/README.md) |
+| GPIO must-know concepts · GPIO programming structure and registers | ✅ | [07](concepts/07-gpio/README.md) |
+| GPIO registers: SPEED, PULL UP/DOWN, IDR, ODR | ⏭️ next | 07 |
+| GPIO alternate function registers · peripheral clock control | ⬜ | |
+| GPIO driver: header file, register structures, clock control, APIs | ⬜ | → **P1** |
+| SPI → I2C → USART | ⬜ | |
+
+**Pending hands-on:** measure HSI ÷4 and HSE ÷2 on D7 (PA8) when the logic analyzer arrives.
+
+---
+
+## Diagram style
+
+Every diagram uses the same colour code, so a colour always means the same thing:
+
+| Colour | Always means |
+|---|---|
+| 🟦 Blue | registers, my code, the CPU |
+| 🟩 Mint / green | input, ON, "this works" |
+| 🟪 Lavender | output, peripherals |
+| 🟨 Yellow | power, clocks, resistors, "notice this" |
+| 🟥 Coral | danger, current to GND, bugs |
+
+Circuits use datasheet symbols: zigzag resistors, VDD/VSS rails, P-MOS (gate bubble) / N-MOS, diodes, LEDs, push-buttons.
 
 ---
 
@@ -14,7 +90,7 @@ One folder per day, each with its own README: topics covered, concept notes, dia
 | NUCLEO-F030R8 | Cortex-M0, 48 MHz, no FPU, no CAN | 11-hour STM32 course, P2 |
 | NUCLEO-F446RE | Cortex-M4F, 180 MHz, FPU, 2× CAN | FastBit MCU1/MCU2, drone work |
 
-Tools: STM32CubeIDE · ST-LINK · multimeter · 24 MHz logic analyzer
+Tools: STM32CubeIDE · ST-LINK · multimeter · 24 MHz 8-channel logic analyzer (PulseView)
 
 ---
 
@@ -32,7 +108,7 @@ Tools: STM32CubeIDE · ST-LINK · multimeter · 24 MHz logic analyzer
 
 | # | Project | Window | Status |
 |---|---|---|---|
-| P1 | Debounced button interrupt toggles an LED, on my own GPIO driver | 2–8 Nov | Up next |
+| P1 | Debounced button interrupt toggles an LED, on my own GPIO driver | 2–8 Nov | theory done (05, 06, 07) → GPIO driver next |
 | P2 | UART + LCD console on the F030 | 9–15 Nov | Not started |
 | P3 | MPU6050 over I2C, streamed over UART at a fixed rate | 23–29 Nov | Not started |
 | P4 | Tilt angle with a complementary filter | 30 Nov–6 Dec | Not started |
@@ -45,23 +121,18 @@ Every project ships with a 30-second demo video, one measured number (loop time,
 
 ---
 
-## Daily logs
-
-Looking for one topic? → **[TOPICS.md](TOPICS.md)** (topic → the day I learned it)
-
-| Date | Focus | Log |
-|---|---|---|
-| 2026-11-02 | FastBit MCU1: bus interfaces (I-Code / D-Code / S-Bus), AHB vs APB, bus matrix, 15-question quiz | [README](days/2026-11-02_bus-interfaces-bus-matrix/README.md) |
-
----
-
 ## Folder layout
 
 ```
-TOPICS.md                     ← topic index: find any topic → the day I learned it
+README.md                 ← you are here: indexes by concept and by date
+TOPICS.md                 ← every topic → concept section → date learned
+concepts/
+  NN-topic-name/
+    README.md             ← full explanation: what, why, analogy, diagrams, my-board notes, mistakes, quiz
+    diagrams/             ← SVG diagrams for this concept
 days/
-  YYYY-MM-DD_topic-name/
-    README.md                 ← topics, notes, diagrams, every doubt answered, quiz, handoff
+  YYYY-MM-DD_topic/
+    README.md             ← what I studied (links), doubts asked (links), bug of the day, handoff
 projects/
-  P1-.../                     ← code + project README (added as projects start)
+  P1-.../                 ← code + project README (added as projects start)
 ```

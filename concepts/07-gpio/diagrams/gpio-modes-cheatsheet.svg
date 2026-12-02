@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 830" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#d3ccba"/></pattern><marker id="a141414" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#141414"/></marker><marker id="a5d5a52" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d5a52"/></marker><marker id="a2f4fd8" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f4fd8"/></marker><marker id="a0f7d5f" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7d5f"/></marker><marker id="a6b4fd6" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b4fd6"/></marker><marker id="aa76a00" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a76a00"/></marker><marker id="ac8452a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c8452a"/></marker><marker id="a2e8a3c" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8a3c"/></marker></defs>
+<rect width="1440" height="830" rx="16" fill="#f4efe3"/>
+<rect width="1440" height="830" rx="16" fill="url(#dots)"/>
+<text x="32" y="50" fill="#141414" font-size="28" font-weight="800" letter-spacing="-0.8" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">GPIO modes cheat sheet: what the transistors and resistors do</text>
+<text xml:space="preserve" x="32" y="75" fill="#5d5a52" font-size="14" text-anchor="start" font-weight="500" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">STM32F446 · MODER: 00 in · 01 out · 10 AF · 11 analog   ·   OTYPER: 0 push-pull · 1 open-drain   ·   PUPDR: 00 none · 01 up · 10 down</text>
+<rect x="1174.2" y="25" width="240.79999999999998" height="30" rx="15" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="1171.2" y="22" width="240.79999999999998" height="30" rx="15" fill="#fbe6a2" stroke="#141414" stroke-width="2"/>
+<text x="1291.6" y="42" fill="#141414" font-size="11.5" font-weight="700" letter-spacing="1.6" text-anchor="middle" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">FASTBIT MCU1 · NUCLEO-F446RE</text>
+<rect x="36" y="101" width="450" height="345" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="30" y="95" width="450" height="345" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="48" y="111" width="18" height="18" rx="4" fill="#fbd2c4" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="76" y="126" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1 · Input, floating (Hi-Z)</text>
+<text xml:space="preserve" x="50" y="149" fill="#c8452a" font-size="12.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">MODER=00 · PUPDR=00</text>
+<text xml:space="preserve" x="52" y="385" fill="#c8452a" font-size="13" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Pin tied to nothing → noise decides</text>
+<text xml:space="preserve" x="52" y="404" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">random 0/1 · mid-voltage → leakage current</text>
+<text xml:space="preserve" x="52" y="423" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Reset default for most pins. Never for buttons.</text>
+<rect x="419" y="259" width="22" height="22" rx="3" fill="#fbe6a2" stroke="#141414" stroke-width="2.2"/>
+<text xml:space="preserve" x="430" y="250" fill="#141414" font-size="12.5" text-anchor="middle" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">I/O pin</text>
+<line x1="419" y1="270" x2="320" y2="270" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<polygon points="286,270 314.6,248 314.6,292" fill="#ffffff" stroke="#c8452a" stroke-width="2"/>
+<polyline points="295.3,276.0 307.3,276.0 307.3,264.0" fill="none" stroke="#c8452a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="301.3,276.0 301.3,264.0 313.3,264.0" fill="none" stroke="#c8452a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="257" y1="270" x2="140" y2="270" stroke="#c8452a" stroke-width="2" stroke-linecap="round" marker-end="url(#ac8452a)"/>
+<text xml:space="preserve" x="110" y="275" fill="#141414" font-size="13" text-anchor="middle" font-weight="700" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">IDR</text>
+<polyline points="350.0,240.0 360.0,225.0 370.0,245.0 380.0,225.0 390.0,245.0 400.0,225.0" fill="none" stroke="#c8452a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="375" y="215" fill="#c8452a" font-size="12" text-anchor="middle" font-weight="700" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">noise</text>
+<rect x="333" y="192.5" width="76.0" height="23.5" rx="11" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="330" y="189.5" width="76.0" height="23.5" rx="11" fill="#fbd2c4" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="368.0" y="207" fill="#141414" font-size="12.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">IDR = ?</text>
+<rect x="501" y="101" width="450" height="345" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="495" y="95" width="450" height="345" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="513" y="111" width="18" height="18" rx="4" fill="#c8efe0" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="541" y="126" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2 · Input + pull-up</text>
+<text xml:space="preserve" x="515" y="149" fill="#0f7d5f" font-size="12.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">MODER=00 · PUPDR=01</text>
+<text xml:space="preserve" x="517" y="385" fill="#0f7d5f" font-size="13" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Idle (nothing connected) → reads 1</text>
+<text xml:space="preserve" x="517" y="404" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Button to GND pressed → reads 0</text>
+<text xml:space="preserve" x="517" y="423" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Internal R ≈ 40 kΩ (a weak spring)</text>
+<rect x="884" y="259" width="22" height="22" rx="3" fill="#fbe6a2" stroke="#141414" stroke-width="2.2"/>
+<text xml:space="preserve" x="895" y="250" fill="#141414" font-size="12.5" text-anchor="middle" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">I/O pin</text>
+<line x1="884" y1="270" x2="785" y2="270" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<polygon points="751,270 779.6,248 779.6,292" fill="#ffffff" stroke="#0f7d5f" stroke-width="2"/>
+<polyline points="760.3,276.0 772.3,276.0 772.3,264.0" fill="none" stroke="#0f7d5f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="766.3,276.0 766.3,264.0 778.3,264.0" fill="none" stroke="#0f7d5f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="722" y1="270" x2="605" y2="270" stroke="#0f7d5f" stroke-width="2" stroke-linecap="round" marker-end="url(#a0f7d5f)"/>
+<text xml:space="preserve" x="575" y="275" fill="#141414" font-size="13" text-anchor="middle" font-weight="700" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">IDR</text>
+<circle cx="825" cy="270" r="4" fill="#141414"/>
+<polyline points="825.0,190.0 825.0,206.0 834.0,210.0 816.0,218.0 834.0,226.0 816.0,234.0 834.0,242.0 816.0,250.0 825.0,254.0 825.0,270.0" fill="none" stroke="#a76a00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="841" y="235.0" fill="#a76a00" font-size="12.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">40 kΩ</text>
+<line x1="809" y1="190" x2="841" y2="190" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+<text xml:space="preserve" x="825" y="181" fill="#141414" font-size="12" text-anchor="middle" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">VDD</text>
+<rect x="538" y="192.5" width="84.0" height="23.5" rx="11" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="535" y="189.5" width="84.0" height="23.5" rx="11" fill="#d6f0c9" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="577.0" y="207" fill="#141414" font-size="12.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">idle = 1</text>
+<rect x="966" y="101" width="450" height="345" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="960" y="95" width="450" height="345" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="978" y="111" width="18" height="18" rx="4" fill="#c8efe0" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="1006" y="126" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">3 · Input + pull-down</text>
+<text xml:space="preserve" x="980" y="149" fill="#0f7d5f" font-size="12.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">MODER=00 · PUPDR=10</text>
+<text xml:space="preserve" x="982" y="385" fill="#0f7d5f" font-size="13" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Idle → reads 0</text>
+<text xml:space="preserve" x="982" y="404" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Button to VDD pressed → reads 1</text>
+<text xml:space="preserve" x="982" y="423" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Same weak resistor, tied to GND</text>
+<rect x="1349" y="259" width="22" height="22" rx="3" fill="#fbe6a2" stroke="#141414" stroke-width="2.2"/>
+<text xml:space="preserve" x="1360" y="250" fill="#141414" font-size="12.5" text-anchor="middle" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">I/O pin</text>
+<line x1="1349" y1="270" x2="1250" y2="270" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<polygon points="1216,270 1244.6,248 1244.6,292" fill="#ffffff" stroke="#0f7d5f" stroke-width="2"/>
+<polyline points="1225.3,276.0 1237.3,276.0 1237.3,264.0" fill="none" stroke="#0f7d5f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1231.3,276.0 1231.3,264.0 1243.3,264.0" fill="none" stroke="#0f7d5f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="1187" y1="270" x2="1070" y2="270" stroke="#0f7d5f" stroke-width="2" stroke-linecap="round" marker-end="url(#a0f7d5f)"/>
+<text xml:space="preserve" x="1040" y="275" fill="#141414" font-size="13" text-anchor="middle" font-weight="700" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">IDR</text>
+<circle cx="1290" cy="270" r="4" fill="#141414"/>
+<polyline points="1290.0,270.0 1290.0,286.0 1299.0,290.0 1281.0,298.0 1299.0,306.0 1281.0,314.0 1299.0,322.0 1281.0,330.0 1290.0,334.0 1290.0,350.0" fill="none" stroke="#a76a00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="1306" y="315.0" fill="#a76a00" font-size="12.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">40 kΩ</text>
+<line x1="1274" y1="350" x2="1306" y2="350" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<line x1="1280" y1="355" x2="1300" y2="355" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<line x1="1286" y1="360" x2="1294" y2="360" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<rect x="1003" y="192.5" width="84.0" height="23.5" rx="11" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="1000" y="189.5" width="84.0" height="23.5" rx="11" fill="#dfe5ff" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="1042.0" y="207" fill="#141414" font-size="12.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">idle = 0</text>
+<rect x="36" y="466" width="450" height="345" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="30" y="460" width="450" height="345" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="48" y="476" width="18" height="18" rx="4" fill="#e3dafc" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="76" y="491" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">4 · Output, push-pull</text>
+<text xml:space="preserve" x="50" y="514" fill="#6b4fd6" font-size="12.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">MODER=01 · OTYPER=0</text>
+<text xml:space="preserve" x="52" y="750" fill="#6b4fd6" font-size="13" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Write 1 → P-MOS ON → pin = VDD</text>
+<text xml:space="preserve" x="52" y="769" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Write 0 → N-MOS ON → pin = GND</text>
+<text xml:space="preserve" x="52" y="788" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Drives both levels. Default output type.</text>
+<line x1="236" y1="552" x2="268" y2="552" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+<text xml:space="preserve" x="252" y="543" fill="#141414" font-size="12" text-anchor="middle" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">VDD</text>
+<line x1="252" y1="552" x2="252" y2="557" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<line x1="230" y1="573" x2="230" y2="613" stroke="#6b4fd6" stroke-width="3" stroke-linecap="round"/>
+<line x1="221" y1="577" x2="221" y2="609" stroke="#6b4fd6" stroke-width="2" stroke-linecap="round"/>
+<circle cx="215" cy="593" r="5" fill="#ffffff" stroke="#6b4fd6" stroke-width="2"/>
+<line x1="190" y1="593" x2="210" y2="593" stroke="#6b4fd6" stroke-width="2" stroke-linecap="round"/>
+<polyline points="230.0,579.0 252.0,579.0 252.0,557.0" fill="none" stroke="#6b4fd6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="230.0,607.0 252.0,607.0 252.0,629.0" fill="none" stroke="#6b4fd6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="240.0,574.0 252.0,579.0 240.0,584.0" fill="none" stroke="#6b4fd6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="278" y="598" fill="#6b4fd6" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">P-MOS</text>
+<line x1="230" y1="657" x2="230" y2="697" stroke="#6b4fd6" stroke-width="3" stroke-linecap="round"/>
+<line x1="221" y1="661" x2="221" y2="693" stroke="#6b4fd6" stroke-width="2" stroke-linecap="round"/>
+<line x1="190" y1="677" x2="221" y2="677" stroke="#6b4fd6" stroke-width="2" stroke-linecap="round"/>
+<polyline points="230.0,663.0 252.0,663.0 252.0,641.0" fill="none" stroke="#6b4fd6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="230.0,691.0 252.0,691.0 252.0,713.0" fill="none" stroke="#6b4fd6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="246.0,686.0 234.0,691.0 246.0,696.0" fill="none" stroke="#6b4fd6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="278" y="682" fill="#6b4fd6" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">N-MOS</text>
+<line x1="252" y1="629" x2="252" y2="641" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<circle cx="252" cy="635" r="4" fill="#141414"/>
+<line x1="252" y1="713" x2="252" y2="718" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<line x1="236" y1="718" x2="268" y2="718" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<line x1="242" y1="723" x2="262" y2="723" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<line x1="248" y1="728" x2="256" y2="728" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<line x1="252" y1="635" x2="419" y2="635" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<rect x="419" y="624" width="22" height="22" rx="3" fill="#fbe6a2" stroke="#141414" stroke-width="2.2"/>
+<text xml:space="preserve" x="430" y="615" fill="#141414" font-size="12.5" text-anchor="middle" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">I/O pin</text>
+<line x1="70" y1="635" x2="140" y2="635" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<text xml:space="preserve" x="70" y="623" fill="#141414" font-size="12.5" text-anchor="start" font-weight="700" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">ODR</text>
+<polygon points="140,623 140,647 156.8,635" fill="#ffffff" stroke="#141414" stroke-width="2"/>
+<circle cx="161.8" cy="635" r="5" fill="#ffffff" stroke="#141414" stroke-width="2"/>
+<polyline points="167.0,635.0 175.0,635.0 175.0,593.0 190.0,593.0" fill="none" stroke="#141414" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="167.0,635.0 175.0,635.0 175.0,677.0 190.0,677.0" fill="none" stroke="#141414" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="501" y="466" width="450" height="345" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="495" y="460" width="450" height="345" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="513" y="476" width="18" height="18" rx="4" fill="#fbe6a2" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="541" y="491" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">5 · Output, open-drain</text>
+<text xml:space="preserve" x="515" y="514" fill="#a76a00" font-size="12.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">MODER=01 · OTYPER=1 (+ pull-up)</text>
+<text xml:space="preserve" x="517" y="750" fill="#a76a00" font-size="13" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Write 0 → N-MOS ON → pin = GND</text>
+<text xml:space="preserve" x="517" y="769" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Write 1 → N-MOS OFF → resistor lifts pin to 1</text>
+<text xml:space="preserve" x="517" y="788" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">I2C SDA/SCL · many devices share one wire</text>
+<rect x="675" y="560" width="90" height="56" rx="8" fill="none" stroke="#c4bfb1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text xml:space="preserve" x="720" y="584" fill="#c4bfb1" font-size="12" text-anchor="middle" font-weight="700" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">P-MOS</text>
+<text xml:space="preserve" x="720" y="601" fill="#c4bfb1" font-size="11" text-anchor="middle" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">removed</text>
+<line x1="695" y1="657" x2="695" y2="697" stroke="#a76a00" stroke-width="3" stroke-linecap="round"/>
+<line x1="686" y1="661" x2="686" y2="693" stroke="#a76a00" stroke-width="2" stroke-linecap="round"/>
+<line x1="655" y1="677" x2="686" y2="677" stroke="#a76a00" stroke-width="2" stroke-linecap="round"/>
+<polyline points="695.0,663.0 717.0,663.0 717.0,641.0" fill="none" stroke="#a76a00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="695.0,691.0 717.0,691.0 717.0,713.0" fill="none" stroke="#a76a00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="711.0,686.0 699.0,691.0 711.0,696.0" fill="none" stroke="#a76a00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="743" y="682" fill="#a76a00" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">N-MOS</text>
+<line x1="717" y1="629" x2="717" y2="641" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<circle cx="717" cy="635" r="4" fill="#141414"/>
+<line x1="717" y1="713" x2="717" y2="718" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<line x1="701" y1="718" x2="733" y2="718" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<line x1="707" y1="723" x2="727" y2="723" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<line x1="713" y1="728" x2="721" y2="728" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<line x1="717" y1="635" x2="884" y2="635" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<rect x="884" y="624" width="22" height="22" rx="3" fill="#fbe6a2" stroke="#141414" stroke-width="2.2"/>
+<text xml:space="preserve" x="895" y="615" fill="#141414" font-size="12.5" text-anchor="middle" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">I/O pin</text>
+<line x1="535" y1="635" x2="605" y2="635" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+<text xml:space="preserve" x="535" y="623" fill="#141414" font-size="12.5" text-anchor="start" font-weight="700" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">ODR</text>
+<polygon points="605,623 605,647 621.8,635" fill="#ffffff" stroke="#141414" stroke-width="2"/>
+<circle cx="626.8" cy="635" r="5" fill="#ffffff" stroke="#141414" stroke-width="2"/>
+<polyline points="632.0,635.0 640.0,635.0 640.0,677.0 655.0,677.0" fill="none" stroke="#141414" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="835" cy="635" r="4" fill="#141414"/>
+<polyline points="835.0,555.0 835.0,571.0 844.0,575.0 826.0,583.0 844.0,591.0 826.0,599.0 844.0,607.0 826.0,615.0 835.0,619.0 835.0,635.0" fill="none" stroke="#a76a00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="851" y="600.0" fill="#a76a00" font-size="12.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pull-up</text>
+<line x1="819" y1="555" x2="851" y2="555" stroke="#141414" stroke-width="3" stroke-linecap="round"/>
+<text xml:space="preserve" x="835" y="546" fill="#141414" font-size="12" text-anchor="middle" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">VDD</text>
+<rect x="966" y="466" width="450" height="345" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="960" y="460" width="450" height="345" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="978" y="476" width="18" height="18" rx="4" fill="#ece7da" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="1006" y="491" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">6 · Analog</text>
+<text xml:space="preserve" x="980" y="514" fill="#5d5a52" font-size="12.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">MODER=11</text>
+<text xml:space="preserve" x="982" y="750" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Schmitt trigger + digital buffers OFF</text>
+<text xml:space="preserve" x="982" y="769" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Pin voltage goes straight to the ADC</text>
+<text xml:space="preserve" x="982" y="788" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Lowest power → good choice for unused pins</text>
+<rect x="1349" y="624" width="22" height="22" rx="3" fill="#fbe6a2" stroke="#141414" stroke-width="2.2"/>
+<text xml:space="preserve" x="1360" y="615" fill="#141414" font-size="12.5" text-anchor="middle" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">I/O pin</text>
+<line x1="1349" y1="635" x2="1200" y2="635" stroke="#141414" stroke-width="2" stroke-linecap="round" marker-end="url(#a141414)"/>
+<rect x="1094" y="611" width="110" height="56" rx="10" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="1090" y="607" width="110" height="56" rx="10" fill="#d6f0c9" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="1145.0" y="631.0" fill="#141414" font-size="16" text-anchor="middle" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">ADC</text>
+<text xml:space="preserve" x="1145.0" y="650.0" fill="#141414" font-size="12" text-anchor="middle" font-weight="500" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">12-bit</text>
+<polygon points="1260,573 1283.4,555 1283.4,591" fill="#ffffff" stroke="#c4bfb1" stroke-width="2"/>
+<polyline points="1266.7,579.0 1278.7,579.0 1278.7,567.0" fill="none" stroke="#c4bfb1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1272.7,579.0 1272.7,567.0 1284.7,567.0" fill="none" stroke="#c4bfb1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text xml:space="preserve" x="1282" y="545" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Schmitt: OFF</text>
+</svg>
