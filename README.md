@@ -1,5 +1,7 @@
 # Embedded Systems Journey
 
+![Embedded Systems Journey: STM32 study log, by concept and by day](assets/readme-banner.svg)
+
 My study log for an embedded + control track on STM32, building toward cars and drones.
 Notes are kept **two ways**: by **concept** (the full explanation, with diagrams) and by **date** (what I did each day, with links into the concepts).
 
@@ -135,4 +137,6 @@ days/
     README.md             ← what I studied (links), doubts asked (links), bug of the day, handoff
 projects/
   P1-.../                 ← code + project README (added as projects start)
+site/                     ← builds the searchable website from these notes (no need to edit)
+assets/                   ← the banner at the top of this page
 ```

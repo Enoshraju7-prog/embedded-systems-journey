@@ -1,0 +1,20 @@
+{
+  "name": "embedded-journey-site",
+  "private": true,
+  "type": "module",
+  "description": "Builds the study-log website from the notes in concepts/, days/ and projects/.",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node build.mjs && npx --yes http-server _out -p 4321 -c-1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "github-slugger": "2.0.0",
+    "highlight.js": "11.12.0",
+    "lucide-static": "1.86.0",
+    "markdown-it": "15.0.3",
+    "mermaid": "11.12.2"
+  }
+}

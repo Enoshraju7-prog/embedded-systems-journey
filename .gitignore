@@ -13,3 +13,7 @@ tmp/
 .vscode/
 .idea/
 node_modules/
+
+# website build (site/)
+site/node_modules/
+site/_out/
