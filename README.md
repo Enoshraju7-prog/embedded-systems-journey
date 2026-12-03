@@ -1,6 +1,8 @@
 # Embedded Systems Journey
 
-![Embedded Systems Journey: STM32 study log, by concept and by day](assets/readme-banner.svg)
+[![Embedded Systems Journey: STM32 study log, by concept and by day](assets/readme-banner.svg)](https://enosh-embedded.vercel.app)
+
+**Live site:** [enosh-embedded.vercel.app](https://enosh-embedded.vercel.app) · every concept and day log, searchable, rebuilt on every push
 
 My study log for an embedded + control track on STM32, building toward cars and drones.
 Notes are kept **two ways**: by **concept** (the full explanation, with diagrams) and by **date** (what I did each day, with links into the concepts).
