@@ -10,7 +10,7 @@
     root.dataset.theme = t;
     try { localStorage.setItem('ej-theme', t); } catch (e) { /* private mode */ }
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', t === 'dark' ? '#151410' : '#f4efe3');
+    if (m) m.setAttribute('content', t === 'dark' ? '#0a0a0a' : '#f4efe3');
   }
   if (root.dataset.theme === 'dark') setTheme('dark');
   document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
@@ -35,6 +35,11 @@
   }
   function toggleSidebar() { setSidebar(root.dataset.sb !== 'hidden'); }
   document.querySelectorAll('[data-sb-toggle]').forEach(function (b) { b.addEventListener('click', toggleSidebar); });
+  // day-logs dropdown: remember whether it was left open or closed
+  document.querySelectorAll('details[data-drop="days"]').forEach(function (d) {
+    try { if (localStorage.getItem('ej-days') === 'closed' && !d.querySelector('[aria-current]')) d.open = false; } catch (e) {}
+    d.addEventListener('toggle', function () { try { localStorage.setItem('ej-days', d.open ? 'open' : 'closed'); } catch (e) {} });
+  });
   if (root.dataset.sb === 'hidden') setSidebar(true);
   var active = sidebar && sidebar.querySelector('.sb-link.is-active');
   if (active && active.scrollIntoView) { try { active.scrollIntoView({ block: 'center' }); } catch (e) { /* old browsers */ } window.scrollTo(0, 0); }

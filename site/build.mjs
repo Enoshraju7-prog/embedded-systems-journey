@@ -461,7 +461,13 @@ const buildStamp = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', 
 
 function sidebar(active) {
   const item = (href, label, ic, isActive, extra = '') => `<a class="sb-link${isActive ? ' is-active' : ''}" href="${href}"${isActive ? ' aria-current="page"' : ''}>${icon(ic)}<span class="sb-label">${label}</span>${extra}</a>`;
-  const recentDays = [...days].reverse().slice(0, 12);
+  const dayMonths = [];
+  for (const d of [...days].reverse()) {
+    const key = d.date ? `${d.date.getUTCFullYear()}-${String(d.date.getUTCMonth() + 1).padStart(2, '0')}` : 'undated';
+    let m = dayMonths.find((x) => x.key === key);
+    if (!m) { m = { key, label: d.date ? d.date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }) : 'Undated', days: [] }; dayMonths.push(m); }
+    m.days.push(d);
+  }
   return `<aside class="sidebar" id="sidebar" aria-label="Site navigation">
   <div class="sb-top">
     <a class="brand" href="${url()}"><span class="logo">${icon('microchip')}</span><span class="brand-t"><b>${SITE_NAME}</b><small>Enosh RD · STM32 notes</small></span></a>
@@ -476,10 +482,14 @@ function sidebar(active) {
       ${concepts.map((c) => item(url(c.route), esc(c.short), c.icon, active === c.route, `<span class="sb-n">${esc(c.num)}</span>`)).join('\n      ')}
     </div>
     ${projects.length ? `<div class="sb-group"><p class="sb-h">Projects <span class="sb-count">${projects.length}</span></p>${projects.map((p) => item(url(p.route), esc(p.short), 'wrench', active === p.route, p.key ? `<span class="sb-n">${esc(p.key)}</span>` : '')).join('')}</div>` : ''}
-    <div class="sb-group"><p class="sb-h">Day logs <span class="sb-count">${days.length}</span></p>
-      ${recentDays.map((d) => item(url(d.route), `<span class="sb-date">${d.date ? fmt.short(d.date) : ''}</span> ${esc(d.title)}`, 'calendar-days', active === d.route)).join('\n      ')}
-      ${days.length > recentDays.length ? `<a class="sb-more" href="${url()}#days">All ${days.length} days ${icon('arrow-right')}</a>` : ''}
-    </div>
+    <details class="sb-group sb-drop" data-drop="days" open>
+      <summary class="sb-h">Day logs <span class="sb-count">${days.length}</span>${icon('chevron-down')}</summary>
+      ${dayMonths.map((m, i) => `<details class="sb-month" data-drop="m-${m.key}"${(m.days.some((d) => d.route === active) || (i === 0 && !days.some((d) => d.route === active))) ? ' open' : ''}>
+        <summary class="sb-mh">${icon('chevron-right')}<span>${m.label}</span><span class="sb-n">${m.days.length}</span></summary>
+        ${m.days.map((d) => item(url(d.route), `<span class="sb-date">${d.date ? fmt.short(d.date) : ''}</span> ${esc(d.title)}`, 'calendar-days', active === d.route)).join('\n        ')}
+      </details>`).join('\n      ')}
+      <a class="sb-more" href="${url()}#days">All ${days.length} days ${icon('arrow-right')}</a>
+    </details>
   </nav>
   <div class="sb-foot">
     <a class="sb-ic" href="${REPO}" target="_blank" rel="noopener" aria-label="The notes on GitHub" title="The notes on GitHub">${icon('git-branch')}</a>
