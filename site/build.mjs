@@ -474,7 +474,7 @@ function sidebar(active) {
     <button class="sb-close" type="button" data-nav-close aria-label="Close menu">${icon('x')}</button>
     <button class="sb-collapse" type="button" data-sb-toggle aria-controls="sidebar" aria-expanded="true" aria-label="Hide the menu" title="Hide the menu ( [ )">${icon('panel-left-close')}</button>
   </div>
-  <button class="sb-search" type="button" data-search-open>${icon('search')}<span>Search</span><kbd>⌘K</kbd></button>
+  <button class="sb-search" type="button" data-search-open>${icon('search')}<span>Search</span><kbd>⌘</kbd><kbd>K</kbd></button>
   <nav class="sb-nav">
     <a class="sb-home${active === '' ? ' is-active' : ''}" href="${url()}"${active === '' ? ' aria-current="page"' : ''}>${icon('house')}<span>Home</span></a>
     ${topics ? `<div class="sb-group"><p class="sb-h">Start here</p>${item(url(topics.route), 'Topic index', 'list', active === topics.route)}${conceptByNum['00'] ? item(url(conceptByNum['00'].route), 'How I study', 'book-open', false) : ''}</div>` : ''}
@@ -702,7 +702,7 @@ function homePage() {
     <div class="page-h-row"><p class="crumbs"><span>Study log</span>${sep}<span>${first?.date ? `since ${fmt.short(first.date)} ${first.date.getUTCFullYear()}` : 'STM32'}</span></p><p class="kicker">${esc([latestConcept?.course, latestConcept?.board].filter(Boolean).join(' · ') || 'STM32')}</p></div>
     <h1>${esc(siteTitle.replace(/\s+\S+$/, ''))} <em>${esc((/\S+$/.exec(siteTitle) || [''])[0])}</em></h1>
     ${ledeMd ? `<p class="lede">${renderInlineMd(ledeMd, 'README.md')}</p>` : ''}
-    <button class="bigsearch" type="button" data-search-open>${icon('search')}<span>Search a register, a concept or a day…</span><kbd>⌘K</kbd></button>
+    <button class="bigsearch" type="button" data-search-open>${icon('search')}<span>Search a register, a concept or a day…</span><kbd>⌘</kbd><kbd>K</kbd></button>
     ${hintMd ? `<p class="hint">${renderInlineMd(hintMd, 'README.md')}</p>` : ''}
   </div>
   <aside class="card stats">
@@ -759,7 +759,7 @@ outputs.push(['', homePage()]);
 outputs.push(['404/', layout({
   page: null, title: 'Page not found', description: 'Page not found',
   body: pageHeader({ crumbs: crumb('Home', url()), chip: 'Error 0x404', title: 'This page isn’t in the notes', lede: 'It may have moved when the notes were reorganised. Search for it, or start from the home page.' })
-    + `<p><button class="bigsearch" type="button" data-search-open>${icon('search')}<span>Search the notes…</span><kbd>⌘K</kbd></button></p>`,
+    + `<p><button class="bigsearch" type="button" data-search-open>${icon('search')}<span>Search the notes…</span><kbd>⌘</kbd><kbd>K</kbd></button></p>`,
 })]);
 
 // ---------- write ----------
