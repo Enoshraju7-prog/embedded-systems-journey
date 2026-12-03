@@ -622,7 +622,7 @@ if (topics) {
 function homePage() {
   const siteTitle = secs._title || SITE_NAME;
   const isImageOnly = (p) => /^\s*(\[?!\[[^\]]*\]\([^)]*\)\]?(\([^)]*\))?\s*)+$/.test(p) || /^\s*<(a|img)\b[\s\S]*>\s*$/i.test(p);
-  const intro = (secs._intro?.paras || []).filter((p) => !/^\*\*author/i.test(p.trim()) && !isImageOnly(p));
+  const intro = (secs._intro?.paras || []).filter((p) => !/^\*\*(author|live site|site|website)\b/i.test(p.trim()) && !isImageOnly(p));
   const author = (secs._intro?.paras || []).find((p) => /^\*\*author/i.test(p.trim()));
   const ledeMd = intro[0] || '';
   const hintMd = intro.slice(1).join(' ');
