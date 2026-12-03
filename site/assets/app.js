@@ -24,6 +24,18 @@
   document.querySelectorAll('[data-nav-open]').forEach(function (b) { b.addEventListener('click', openNav); });
   document.querySelectorAll('[data-nav-close]').forEach(function (b) { b.addEventListener('click', closeNav); });
   if (sidebar) sidebar.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });
+  // ---- desktop: hide / show the sidebar (chip button brings it back) ----
+  function setSidebar(hidden) {
+    if (hidden) root.dataset.sb = 'hidden'; else delete root.dataset.sb;
+    try { localStorage.setItem('ej-sidebar', hidden ? 'hidden' : 'shown'); } catch (e) { /* private mode */ }
+    document.querySelectorAll('.sb-collapse').forEach(function (b) { b.setAttribute('aria-expanded', String(!hidden)); });
+    document.querySelectorAll('.sb-reopen').forEach(function (b) { b.setAttribute('aria-expanded', String(!hidden)); });
+    var target = hidden ? document.querySelector('.sb-reopen') : document.querySelector('.sb-collapse');
+    if (target && document.activeElement && document.activeElement.closest && document.activeElement.closest('[data-sb-toggle]')) target.focus();
+  }
+  function toggleSidebar() { setSidebar(root.dataset.sb !== 'hidden'); }
+  document.querySelectorAll('[data-sb-toggle]').forEach(function (b) { b.addEventListener('click', toggleSidebar); });
+  if (root.dataset.sb === 'hidden') setSidebar(true);
   var active = sidebar && sidebar.querySelector('.sb-link.is-active');
   if (active && active.scrollIntoView) { try { active.scrollIntoView({ block: 'center' }); } catch (e) { /* old browsers */ } window.scrollTo(0, 0); }
 
@@ -182,6 +194,7 @@
     if (modal.hidden) {
       var tag = (document.activeElement && document.activeElement.tagName) || '';
       if (k === '/' && !/input|textarea|select/i.test(tag)) { e.preventDefault(); openSearch(); }
+      else if (k === '[' && !e.metaKey && !e.ctrlKey && !e.altKey && !/input|textarea|select/i.test(tag) && window.matchMedia('(min-width: 961px)').matches) { e.preventDefault(); toggleSidebar(); }
       else if (k === 'escape') closeNav();
       return;
     }

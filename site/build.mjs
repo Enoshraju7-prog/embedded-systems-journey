@@ -466,6 +466,7 @@ function sidebar(active) {
   <div class="sb-top">
     <a class="brand" href="${url()}"><span class="logo">${icon('microchip')}</span><span class="brand-t"><b>${SITE_NAME}</b><small>Enosh RD · STM32 notes</small></span></a>
     <button class="sb-close" type="button" data-nav-close aria-label="Close menu">${icon('x')}</button>
+    <button class="sb-collapse" type="button" data-sb-toggle aria-controls="sidebar" aria-expanded="true" aria-label="Hide the menu" title="Hide the menu ( [ )">${icon('panel-left-close')}</button>
   </div>
   <button class="sb-search" type="button" data-search-open>${icon('search')}<span>Search</span><kbd>⌘K</kbd></button>
   <nav class="sb-nav">
@@ -522,7 +523,7 @@ ${canonical ? `<link rel="canonical" href="${canonical}"><meta property="og:url"
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${url('assets/style.css')}">
-<script>try{var t=localStorage.getItem('ej-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('ej-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;if(localStorage.getItem('ej-sidebar')==='hidden')document.documentElement.dataset.sb='hidden'}catch(e){}</script>
 </head>
 <body class="${bodyClass}">
 <a class="skip" href="#main">Skip to content</a>
@@ -531,6 +532,7 @@ ${canonical ? `<link rel="canonical" href="${canonical}"><meta property="og:url"
   <a class="brand brand-sm" href="${url()}"><span class="logo">${icon('microchip')}</span><b>${SITE_NAME}</b></a>
   <button class="tb-btn" type="button" data-search-open aria-label="Search">${icon('search')}</button>
 </header>
+<button class="sb-reopen" type="button" data-sb-toggle aria-controls="sidebar" aria-expanded="false" aria-label="Show the menu" title="Show the menu ( [ )"><span class="logo">${icon('microchip')}</span>${icon('panel-left-open', 'sb-reopen-ic')}</button>
 <div class="shell">
 ${sidebar(page?.route ?? null)}
 <div class="scrim" data-nav-close></div>
