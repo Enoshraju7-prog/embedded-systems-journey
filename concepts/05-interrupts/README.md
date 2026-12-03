@@ -36,6 +36,7 @@
 - [EXTI registers on the F446](#exti-registers-on-the-f446) <sub>2026-12-01</sub>
 - [Write 1 to clear: how the pending bit works](#write-1-to-clear-how-the-pending-bit-works) <sub>2026-12-01</sub>
 - [P1 setup checklist](#p1-setup-checklist) <sub>2026-12-01</sub>
+- [Read it in RM0390](#read-it-in-rm0390) <sub>2026-12-03</sub>
 - [Common mistakes](#common-mistakes) <sub>2026-12-01</sub>
 - [Revision quiz](#revision-quiz) <sub>2026-12-01</sub>
 
@@ -404,6 +405,27 @@ My full P1 interrupt setup, in order (code comes in the GPIO driver section):
 | 7 | Enable IRQ 40 | NVIC_ISER1 | bit 8 = 1 |
 | 8 | Handler | `EXTI15_10_IRQHandler` | check PR bit 13 → clear with `=` → toggle PA5 |
 | 9 | Shared flag | `volatile uint8_t g_button_pressed` | `volatile` because ISR and main both use it ([2 Dec](../06-volatile/README.md#volatile-stop-the-compiler-from-guessing)) |
+
+---
+
+## Read it in RM0390
+
+<sub>📅 2026-12-03 · [day log](../../days/2026-12-03_gpio-registers-driver-start/README.md)</sub>
+
+| Topic | Link |
+|---|---|
+| NVIC (96 IRQs, 16 priority levels) | [§10.1](https://docs.dirba.io/rm0390-stm32f446/10-interrupts-and-events/#10-1-nested-vectored-interrupt-controller-nvic) |
+| Vector table (Table 38) | [§10.1.3](https://docs.dirba.io/rm0390-stm32f446/10-interrupts-and-events/#10-1-3-interrupt-and-exception-vectors) |
+| EXTI block (23 lines) | [§10.2](https://docs.dirba.io/rm0390-stm32f446/10-interrupts-and-events/#10-2-external-interrupt-event-controller-exti) |
+| EXTI registers | [§10.3](https://docs.dirba.io/rm0390-stm32f446/10-interrupts-and-events/#10-3-exti-registers) · [IMR §10.3.1](https://docs.dirba.io/rm0390-stm32f446/10-interrupts-and-events/#10-3-1-interrupt-mask-register-exti-imr) · [FTSR §10.3.4](https://docs.dirba.io/rm0390-stm32f446/10-interrupts-and-events/#10-3-4-falling-trigger-selection-register-exti-ftsr) · [PR §10.3.6](https://docs.dirba.io/rm0390-stm32f446/10-interrupts-and-events/#10-3-6-pending-register-exti-pr) |
+| SYSCFG_EXTICR1–4 | [§8.2.3](https://docs.dirba.io/rm0390-stm32f446/08-system-configuration-controller-syscfg/#8-2-3-syscfg-external-interrupt-configuration-register-1-sys) … [§8.2.6 EXTICR4](https://docs.dirba.io/rm0390-stm32f446/08-system-configuration-controller-syscfg/#8-2-6-syscfg-external-interrupt-configuration-register-4-sys) |
+| RCC_APB2ENR (SYSCFGEN bit 14) | [§6.3.14](https://docs.dirba.io/rm0390-stm32f446/06-reset-and-clock-control-rcc/#6-3-14-rcc-apb2-peripheral-clock-enable-register-rcc-apb2enr) |
+| What `rc_w1` means | [§1.2](https://docs.dirba.io/rm0390-stm32f446/01-documentation-conventions/#1-2-list-of-abbreviations-for-registers) |
+
+
+docs.dirba.io = unofficial HTML copy of RM0390 (auto-converted). Check numbers that go into code against the [official PDF](https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf).
+
+✅ Verified 3 Dec: EXTI15_10 = position 40 @ `0x0000_00E0` · EXTI_PR offset 0x14 · SYSCFG_EXTICR4 offset 0x14, **EXTI13 = bits 7:4**, `0010` = port C.
 
 ---
 

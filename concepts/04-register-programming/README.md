@@ -16,6 +16,7 @@
 - [Exercise 1: clock first, then registers (ADC)](#exercise-1-clock-first-then-registers-adc) <sub>2026-11-09</sub>
 - [My code: HSI out on PA8](#my-code-hsi-out-on-pa8) <sub>2026-11-10</sub>
 - [Proof in the debugger (SFR view)](#proof-in-the-debugger-sfr-view) <sub>2026-11-10</sub>
+- [Read it in RM0390](#read-it-in-rm0390) <sub>2026-12-03</sub>
 - [Common mistakes](#common-mistakes) <sub>2026-11-10</sub>
 - [Revision quiz](#revision-quiz) <sub>2026-11-10</sub>
 
@@ -221,6 +222,26 @@ reg |=  (value << pos);   // 2. write my value
 
 **Bug of the day:** none 🎉
 **Still pending:** measure D7 with the analyzer when it arrives → expect ≈ 4 MHz
+
+---
+
+## Read it in RM0390
+
+<sub>📅 2026-12-03 · [day log](../../days/2026-12-03_gpio-registers-driver-start/README.md)</sub>
+
+| Topic | Link |
+|---|---|
+| Register access abbreviations (rw, r, w, rc_w1…) | [§1.2](https://docs.dirba.io/rm0390-stm32f446/01-documentation-conventions/#1-2-list-of-abbreviations-for-registers) |
+| Register reset value notation | [§1.3](https://docs.dirba.io/rm0390-stm32f446/01-documentation-conventions/#1-3-register-reset-value) |
+| Memory map (base addresses) | [§2.2.2](https://docs.dirba.io/rm0390-stm32f446/02-memory-and-bus-architecture/#2-2-2-memory-map-and-register-boundary-addresses) |
+| The recipe for MCO1 | [§6.2.10 clock-out](https://docs.dirba.io/rm0390-stm32f446/06-reset-and-clock-control-rcc/#6-2-10-clock-out-capability) → [§7.3.2 pin multiplexer](https://docs.dirba.io/rm0390-stm32f446/07-general-purpose-i-os-gpio/#7-3-2-i-o-pin-multiplexer-and-mapping) |
+| RCC_CFGR · RCC_AHB1ENR | [§6.3.3](https://docs.dirba.io/rm0390-stm32f446/06-reset-and-clock-control-rcc/#6-3-3-rcc-clock-configuration-register-rcc-cfgr) · [§6.3.10](https://docs.dirba.io/rm0390-stm32f446/06-reset-and-clock-control-rcc/#6-3-10-rcc-ahb1-peripheral-clock-enable-register-rcc-ahb1enr) |
+| GPIOx_MODER · GPIOx_AFRH | [§7.4.1](https://docs.dirba.io/rm0390-stm32f446/07-general-purpose-i-os-gpio/#7-4-1-gpio-port-mode-register-gpiox-moder-x-a-h) · [§7.4.10](https://docs.dirba.io/rm0390-stm32f446/07-general-purpose-i-os-gpio/#7-4-10-gpio-alternate-function-high-register-gpiox-afrh-x-a) |
+
+
+docs.dirba.io = unofficial HTML copy of RM0390 (auto-converted). Check numbers that go into code against the [official PDF](https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf).
+
+**Tip:** §1.2 is where `rc_w1` ("read, clear by writing 1") is defined: the access code on EXTI_PR.
 
 ---
 

@@ -31,6 +31,7 @@
 - [I-Bus vs I-Code, D-Bus vs D-Code](#i-bus-vs-i-code-d-bus-vs-d-code) <sub>2026-11-02</sub>
 - [Bus width: 32 bits](#bus-width-32-bits) <sub>2026-11-02</sub>
 - [FastBit quiz: all 15 questions](#fastbit-quiz-all-15-questions) <sub>2026-11-02</sub>
+- [Read it in RM0390](#read-it-in-rm0390) <sub>2026-12-03</sub>
 - [Common mistakes](#common-mistakes) <sub>2026-11-02</sub>
 - [Revision quiz](#revision-quiz) <sub>2026-11-02</sub>
 
@@ -142,8 +143,7 @@ The instructor's notes, as one table:
 | `0x0800_0000` | Flash | 512 KB, where my program lives | I-Code / D-Code |
 | `0x0000_0000` | Alias | Flash also appears here (by default) | I-Code / D-Code |
 
-> ⚠️ GPIOA, RCC and ADC1 addresses match the instructor's screens (they are the same on F4 chips).
-> The other rows come from F4-family knowledge. Confirm them in **RM0390 → memory map table** before relying on them.
+> ✅ Verified 3 Dec against [RM0390 §2.2.2](https://docs.dirba.io/rm0390-stm32f446/02-memory-and-bus-architecture/#2-2-2-memory-map-and-register-boundary-addresses): SRAM1 112 KB at `0x2000_0000`, SRAM2 16 KB at `0x2001_C000`, Flash 512 KB, bus bases as listed.
 
 ---
 
@@ -246,7 +246,7 @@ Normal:                          After remap:
 1. **Boot pins** (BOOT0 / BOOT1): decide what sits at `0x0` at power-up
 2. **SYSCFG_MEMRMP register**: switch it in software later
 
-> ⚠️ Names from F4 knowledge. Confirm in **RM0390 → SYSCFG chapter** and the **boot configuration** section.
+> ✅ Verified 3 Dec: [SYSCFG_MEMRMP, RM0390 §8.2.1](https://docs.dirba.io/rm0390-stm32f446/08-system-configuration-controller-syscfg/#8-2-1-syscfg-memory-remap-register-syscfg-memrmp) and [boot configuration §2.3](https://docs.dirba.io/rm0390-stm32f446/02-memory-and-bus-architecture/#2-3-boot-configuration).
 
 **When is this used?**
 → Bootloaders, or running a speed-critical function from RAM
@@ -461,6 +461,24 @@ Q14 ❌  USB  (AHB2) ──┐
 
 ---
 
+## Read it in RM0390
+
+<sub>📅 2026-12-03 · [day log](../../days/2026-12-03_gpio-registers-driver-start/README.md)</sub>
+
+| Topic | Link |
+|---|---|
+| System architecture (I-bus, D-bus, S-bus) | [§2.1](https://docs.dirba.io/rm0390-stm32f446/02-memory-and-bus-architecture/#2-1-system-architecture) · [§2.1.1 I-bus](https://docs.dirba.io/rm0390-stm32f446/02-memory-and-bus-architecture/#2-1-1-i-bus) · [§2.1.2 D-bus](https://docs.dirba.io/rm0390-stm32f446/02-memory-and-bus-architecture/#2-1-2-d-bus) · [§2.1.3 S-bus](https://docs.dirba.io/rm0390-stm32f446/02-memory-and-bus-architecture/#2-1-3-s-bus) |
+| Bus matrix | [§2.1.7](https://docs.dirba.io/rm0390-stm32f446/02-memory-and-bus-architecture/#2-1-7-busmatrix) |
+| AHB/APB bridges | [§2.1.8](https://docs.dirba.io/rm0390-stm32f446/02-memory-and-bus-architecture/#2-1-8-ahb-apb-bridges-apb) |
+| Memory map and register boundary addresses | [§2.2.2](https://docs.dirba.io/rm0390-stm32f446/02-memory-and-bus-architecture/#2-2-2-memory-map-and-register-boundary-addresses) |
+| Embedded SRAM | [§2.2.3](https://docs.dirba.io/rm0390-stm32f446/02-memory-and-bus-architecture/#2-2-3-embedded-sram) |
+| Boot configuration and memory remap | [§2.3](https://docs.dirba.io/rm0390-stm32f446/02-memory-and-bus-architecture/#2-3-boot-configuration) · [SYSCFG_MEMRMP §8.2.1](https://docs.dirba.io/rm0390-stm32f446/08-system-configuration-controller-syscfg/#8-2-1-syscfg-memory-remap-register-syscfg-memrmp) |
+
+
+docs.dirba.io = unofficial HTML copy of RM0390 (auto-converted). Check numbers that go into code against the [official PDF](https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf).
+
+---
+
 ## Common mistakes
 
 <sub>📅 2026-11-02 · [day log](../../days/2026-11-02_bus-interfaces-bus-matrix/README.md)</sub>
@@ -497,7 +515,7 @@ Answer from memory first, then open.
 2. **S-Bus**
 3. **D-Code**
 4. CPU → **S-Bus** → bus matrix → **AHB1** → GPIOA
-5. **RCC_AHB1ENR** (GPIO ports are on AHB1; GPIOC = bit 2, confirm in RM0390)
+5. **RCC_AHB1ENR** (GPIO ports are on AHB1; GPIOC = bit 2, verified in RM0390 §6.3.10)
 6. **APB1**, max **45 MHz**
 7. Separate instruction and data buses work **in parallel**; the M0 has one bus for everything
 8. **Flash** (that's the I-Code end) and **FSMC**

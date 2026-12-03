@@ -32,6 +32,7 @@
 - [Exercise 2: send HSI out on PA8 with MCO1](#exercise-2-send-hsi-out-on-pa8-with-mco1) <sub>2026-11-09</sub>
 - [The MCO1PRE trap: 0xx means no division](#the-mco1pre-trap-0xx-means-no-division) <sub>2026-11-10</sub>
 - [HSE on the Nucleo: the bypass trap](#hse-on-the-nucleo-the-bypass-trap) <sub>2026-11-10</sub>
+- [Read it in RM0390](#read-it-in-rm0390) <sub>2026-12-03</sub>
 - [Common mistakes](#common-mistakes) <sub>2026-11-09</sub>
 - [Revision quiz](#revision-quiz) <sub>2026-11-09</sub>
 
@@ -313,6 +314,25 @@ flowchart LR
 → Skip bypass → `while (!(RCC_CR & (1U << 17)));` **hangs forever** 🔁
 → Switching SYSCLK to HSE isn't needed to output HSE (MCO1 can pick HSE directly). Side effect: CPU drops to 8 MHz. Check **SWS** (bits 3:2) to see what the hardware actually switched to
 → His shortcut `|= (1 << 22)` works only because bit 21 was already 0. Clean way: `&= ~(3U << 21); |= (2U << 21);`
+
+---
+
+## Read it in RM0390
+
+<sub>📅 2026-12-03 · [day log](../../days/2026-12-03_gpio-registers-driver-start/README.md)</sub>
+
+| Topic | Link |
+|---|---|
+| Clocks (sources, tree) | [§6.2](https://docs.dirba.io/rm0390-stm32f446/06-reset-and-clock-control-rcc/#6-2-clocks) |
+| HSE clock (crystal vs bypass) | [§6.2.1](https://docs.dirba.io/rm0390-stm32f446/06-reset-and-clock-control-rcc/#6-2-1-hse-clock) |
+| Clock-out capability (MCO1/MCO2) | [§6.2.10](https://docs.dirba.io/rm0390-stm32f446/06-reset-and-clock-control-rcc/#6-2-10-clock-out-capability) |
+| RCC_CR (HSEON 16, HSERDY 17, HSEBYP 18) | [§6.3.1](https://docs.dirba.io/rm0390-stm32f446/06-reset-and-clock-control-rcc/#6-3-1-rcc-clock-control-register-rcc-cr) |
+| RCC_CFGR (SW, prescalers, MCO1 22:21, MCO1PRE 26:24) | [§6.3.3](https://docs.dirba.io/rm0390-stm32f446/06-reset-and-clock-control-rcc/#6-3-3-rcc-clock-configuration-register-rcc-cfgr) |
+
+
+docs.dirba.io = unofficial HTML copy of RM0390 (auto-converted). Check numbers that go into code against the [official PDF](https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf).
+
+✅ Verified 3 Dec: HSEBYP = RCC_CR bit 18 · MCO1 = bits 22:21 · MCO1PRE = bits 26:24.
 
 ---
 

@@ -29,14 +29,15 @@ FastBit MCU1 course order. Board: **NUCLEO-F446RE** (the instructor uses an F407
 
 | # | Concept | What's inside | Diagrams |
 |---|---|---|---|
-| 00 | [My board, the documents, and how to study](concepts/00-board-docs-and-method/README.md) | RM0390 vs datasheet vs UM1724 · PA8 ≠ pin 8 · the clock → pin → feature debug order · what a HAL is | |
+| 00 | [My board, the documents, and how to study](concepts/00-board-docs-and-method/README.md) | the full doc shelf (RM0390, DS10693, UM1724, PM0214, ES0298) + clickable RM0390 · RM0390 vs datasheet vs UM1724 · PA8 ≠ pin 8 · the clock → pin → feature debug order · what a HAL is | |
 | 01 | [Bus interfaces and the bus matrix](concepts/01-bus-interfaces/README.md) | I-Code / D-Code / S-Bus · AHB vs APB · memory map · bus matrix · 15-question quiz | mermaid |
 | 02 | [Clocks: HSI, HSE, PLL, clock tree, MCO](concepts/02-clocks/README.md) | 3 sources · Nucleo HSE from the ST-LINK (bypass) · prescalers · timer ×2 rule · MCO1PRE trap | clock tree |
 | 03 | [Logic analyzer and aliasing](concepts/03-logic-analyzer/README.md) | sample rate ≠ max signal · why 16 MHz showed as 8 MHz · PulseView setup | aliasing |
 | 04 | [Register programming](concepts/04-register-programming/README.md) | the 5-question pattern · clear-then-set · reading the RM · my HSI → PA8 code + debugger proof | |
 | 05 | [Interrupts: vector table, NVIC, EXTI](concepts/05-interrupts/README.md) | vector table · 0x40 + 4n · weak handlers · NVIC · EXTI lines · SYSCFG mux · write-1-to-clear | button → handler path |
 | 06 | [The `volatile` keyword](concepts/06-volatile/README.md) | why optimized code hangs · the 3 cases · pointer placement · not atomic | |
-| 07 | [GPIO](concepts/07-gpio/README.md) | transistors · floating / pull-up / pull-down · push-pull vs open-drain · real pin structure · input/output/AF/analog · MODER · OTYPER | 5 circuit diagrams |
+| 07 | [GPIO](concepts/07-gpio/README.md) | transistors · floating / pull-up / pull-down · push-pull vs open-drain · real pin structure · input/output/AF/analog · MODER · OTYPER · OSPEEDR · PUPDR · IDR · ODR/BSRR · AF table · AFRL/AFRH · RCC_AHB1ENR | 7 diagrams |
+| 08 | [Driver development](concepts/08-driver-development/README.md) | 3 layers · build order · what goes in the device header · verified F446 addresses · CubeIDE project + include path | driver layers |
 
 ---
 
@@ -49,6 +50,7 @@ FastBit MCU1 course order. Board: **NUCLEO-F446RE** (the instructor uses an F407
 | 2026-11-10 | Logic analyzer, aliasing, **wrote and verified my first register code** (HSI → PA8), HSE bypass | 03 · 04 · 02 | [day log](days/2026-11-10_logic-analyzer-hsi-mco-code/README.md) |
 | 2026-12-01 | Vector table, NVIC, EXTI, SYSCFG, pending-bit clearing | 05 | [day log](days/2026-12-01_vector-table-nvic-exti/README.md) |
 | 2026-12-02 | `volatile`, GPIO must-know concepts, GPIO programming structure (section done) | 06 · 07 | [day log](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| 2026-12-03 | GPIO registers (speed, pulls, IDR, ODR/BSRR), alternate functions, clock control · **MCU1 Part I done** · driver project created · docs shelf | 07 · 08 · 00 | [day log](days/2026-12-03_gpio-registers-driver-start/README.md) |
 
 ---
 
@@ -62,12 +64,26 @@ FastBit MCU1 course order. Board: **NUCLEO-F446RE** (the instructor uses an F407
 | MCU vector table · interrupt design / NVIC | ✅ | [05](concepts/05-interrupts/README.md) |
 | Importance of "volatile" | ✅ | [06](concepts/06-volatile/README.md) |
 | GPIO must-know concepts · GPIO programming structure and registers | ✅ | [07](concepts/07-gpio/README.md) |
-| GPIO registers: SPEED, PULL UP/DOWN, IDR, ODR | ⏭️ next | 07 |
-| GPIO alternate function registers · peripheral clock control | ⬜ | |
-| GPIO driver: header file, register structures, clock control, APIs | ⬜ | → **P1** |
+| GPIO registers: SPEED, PULL UP/DOWN, IDR, ODR | ✅ | [07](concepts/07-gpio/README.md) |
+| GPIO alternate function registers · peripheral clock control | ✅ | [07](concepts/07-gpio/README.md) |
+| GPIO driver: header file, register structures, clock control, APIs | ⏭️ next (project created 3 Dec) | [08](concepts/08-driver-development/README.md) → **P1** |
 | SPI → I2C → USART | ⬜ | |
 
 **Pending hands-on:** measure HSI ÷4 and HSE ÷2 on D7 (PA8) when the logic analyzer arrives.
+
+---
+
+## Reference docs
+
+Everything for my board, checked 3 Dec. Full shelf with chapter links: [concept 00](concepts/00-board-docs-and-method/README.md#reference-docs-online-and-official).
+
+| Document | What for | Link |
+|---|---|---|
+| RM0390 reference manual | registers, memory map, peripherals | [ST PDF](https://www.st.com/resource/en/reference_manual/rm0390-stm32f446xx-advanced-armbased-32bit-mcus-stmicroelectronics.pdf) · [clickable HTML (docs.dirba.io, unofficial)](https://docs.dirba.io/rm0390-stm32f446/) |
+| DS10693 datasheet | pinout, AF table, electrical limits, I/O speeds | [ST PDF](https://st.com/resource/en/datasheet/stm32f446re.pdf) |
+| UM1724 Nucleo-64 manual | what's wired on the board | [ST PDF](https://www.st.com/resource/en/user_manual/um1724-stm32-nucleo64-boards-mb1136-stmicroelectronics.pdf) |
+| PM0214 Cortex-M4 programming manual | NVIC, SysTick, core instructions | [ST PDF](https://www.st.com/resource/en/programming_manual/pm0214-stm32-cortexm4-mcus-and-mpus-programming-manual-stmicroelectronics.pdf) |
+| ES0298 errata | silicon bugs and workarounds | [ST PDF](https://www.st.com/resource/en/errata_sheet/es0298-stm32f446xcxe-device-errata-stmicroelectronics.pdf) |
 
 ---
 
@@ -116,7 +132,7 @@ Re-timed on 1–3 Dec 2026 after the wedding weeks. MCU1 runs at 16 lectures a d
 
 | # | Project | Window | Status |
 |---|---|---|---|
-| P1 | Debounced button interrupt toggles an LED, on my own GPIO driver | by Sun 6 Dec | theory done (05, 06, 07) → GPIO driver next |
+| P1 | Debounced button interrupt toggles an LED, on my own GPIO driver | by Sun 6 Dec | theory done (05–08), driver project created → device header next |
 | P2 | UART + LCD console on the F030 | 7–20 Dec | Not started |
 | P3 | MPU6050 over I2C, streamed over UART at a fixed rate | 21 Dec–3 Jan | Not started |
 | P4 | Tilt angle with a complementary filter | 4–10 Jan | Not started |
