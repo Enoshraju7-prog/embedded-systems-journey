@@ -100,26 +100,30 @@ Tools: STM32CubeIDE · ST-LINK · multimeter · 24 MHz 8-channel logic analyzer 
 
 ## Plan (fixed deadlines)
 
+Re-timed on 1–3 Dec 2026 after the wedding weeks. MCU1 runs at 16 lectures a day in the 9:30–1:30 block.
+
 | Track | Scope | Done by |
 |---|---|---|
-| 11-hour STM32 course (F030R8) | Projects 4–18 | Sun 8 Nov |
-| | Projects 19–31 (25–26 with MPU6050) | Sun 15 Nov |
-| FastBit MCU1 (F446RE) | GPIO + interrupts → SPI → catch-up → I2C + USART | Sun 29 Nov |
-| FastBit MCU2 (F446RE) | Clocks/PLL, timers, capture/compare, PWM → CAN loopback/silent | Sun 20 Dec |
-| DSA in C | pointers/arrays/strings → linked lists → bits → stacks/queues/ring buffer → sort/search → trees | ongoing, 45 min/day |
+| 11-hour STM32 course (F030R8) | Projects 4–18 (afternoons, 2:30–4:30) | Sun 6 Dec |
+| | Projects 19–31 (25–26 with MPU6050) | Sun 13 Dec |
+| FastBit MCU1 (F446RE) | GPIO registers → GPIO driver → SPI → I2C → USART | Sat 19 Dec |
+| FastBit MCU2 (F446RE) | starts Mon 21 Dec · lecture 35 by Sun 27 Dec · 105 by Sun 3 Jan · 189 by Sun 10 Jan · no study 11–17 Jan (dMAT week) | Sun 24 Jan |
+| FreeRTOS course | Mastering RTOS: FreeRTOS and STM32Fx | 24 May–6 Jun |
+| ARM Cortex-M course | Embedded Systems Programming on ARM Cortex-M3/M4 | 21 Jun–11 Jul |
+| DSA in C | pointers/arrays/strings → linked lists → bits → stacks/queues/ring buffer → sort/search → trees | every day: 45 min Mon, Wed, Sat · 15 min Tue, Thu, Fri |
 
 ## Projects
 
 | # | Project | Window | Status |
 |---|---|---|---|
-| P1 | Debounced button interrupt toggles an LED, on my own GPIO driver | 2–8 Nov | theory done (05, 06, 07) → GPIO driver next |
-| P2 | UART + LCD console on the F030 | 9–15 Nov | Not started |
-| P3 | MPU6050 over I2C, streamed over UART at a fixed rate | 23–29 Nov | Not started |
-| P4 | Tilt angle with a complementary filter | 30 Nov–6 Dec | Not started |
-| P5 | Self-levelling servo platform with PID | 14 Dec–3 Jan | Not started |
-| P6 | Both boards talking over UART, I2C, SPI and CAN (MCP2515 on the F030) | 4–17 Jan | Not started |
+| P1 | Debounced button interrupt toggles an LED, on my own GPIO driver | by Sun 6 Dec | theory done (05, 06, 07) → GPIO driver next |
+| P2 | UART + LCD console on the F030 | 7–20 Dec | Not started |
+| P3 | MPU6050 over I2C, streamed over UART at a fixed rate | 21 Dec–3 Jan | Not started |
+| P4 | Tilt angle with a complementary filter | 4–10 Jan | Not started |
+| P5 | Self-levelling servo platform with PID (demo Sun 31 Jan) | 18–31 Jan | Not started |
+| P6 | Both boards talking over UART and CAN (MCP2515 on the F030), plus the protocol write-up | 8–14 Feb | Not started |
 
-Later: drone flight controller · P7 smart-vehicle CAN network · OBD logger · FreeRTOS · Rust
+Later: drone flight controller, tethered quad holds level by Sun 18 Apr (15 Feb–18 Apr) · P7 ADAS emergency braking over CAN, confirmed Sun 11 Apr (19 Apr–16 May) · P8 FreeRTOS version (31 May–20 Jun) · A1 AI edge device (12 Jul–8 Aug) · M1 motor control (16–29 Aug) · Rust moved to after Oct 2027
 
 Every project ships with a 30-second demo video, one measured number (loop time, interrupt latency or RAM), and one bug with its fix.
 
