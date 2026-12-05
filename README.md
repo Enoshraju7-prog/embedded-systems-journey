@@ -34,10 +34,10 @@ FastBit MCU1 course order. Board: **NUCLEO-F446RE** (the instructor uses an F407
 | 02 | [Clocks: HSI, HSE, PLL, clock tree, MCO](concepts/02-clocks/README.md) | 3 sources · Nucleo HSE from the ST-LINK (bypass) · prescalers · timer ×2 rule · MCO1PRE trap | clock tree |
 | 03 | [Logic analyzer and aliasing](concepts/03-logic-analyzer/README.md) | sample rate ≠ max signal · why 16 MHz showed as 8 MHz · PulseView setup | aliasing |
 | 04 | [Register programming](concepts/04-register-programming/README.md) | the 5-question pattern · clear-then-set · reading the RM · my HSI → PA8 code + debugger proof | |
-| 05 | [Interrupts: vector table, NVIC, EXTI](concepts/05-interrupts/README.md) | vector table · 0x40 + 4n · weak handlers · NVIC · EXTI lines · SYSCFG mux · write-1-to-clear | button → handler path |
+| 05 | [Interrupts: vector table, NVIC, EXTI](concepts/05-interrupts/README.md) | vector table · 0x40 + 4n · weak handlers · NVIC · EXTI lines · SYSCFG mux · SYSCFG + EXTI as a team · write-1-to-clear | button → handler path |
 | 06 | [The `volatile` keyword](concepts/06-volatile/README.md) | why optimized code hangs · the 3 cases · pointer placement · not atomic | |
-| 07 | [GPIO](concepts/07-gpio/README.md) | transistors · floating / pull-up / pull-down · push-pull vs open-drain · real pin structure · input/output/AF/analog · MODER · OTYPER · OSPEEDR · PUPDR · IDR · ODR/BSRR · AF table · AFRL/AFRH · RCC_AHB1ENR | 7 diagrams |
-| 08 | [Driver development](concepts/08-driver-development/README.md) | 3 layers · build order · what goes in the device header · verified F446 addresses · CubeIDE project + include path | driver layers |
+| 07 | [GPIO](concepts/07-gpio/README.md) | transistors · floating / pull-up / pull-down · push-pull vs open-drain · real pin structure · input/output/AF/analog · MODER · OTYPER · OSPEEDR · PUPDR · IDR · ODR/BSRR · AF table · AFRL/AFRH · RCC_AHB1ENR · what a port is | 8 diagrams |
+| 08 | [Driver development](concepts/08-driver-development/README.md) | 3 layers · CubeIDE project · **device header**: memory/bus/peripheral bases, KB → hex, register structs, number → pointer, RCC struct + reserved-gap trap, RSTR/ENR/LPENR, clock macros · **GPIO driver**: handle + config, 10-function API menu, big picture | 14 diagrams |
 
 ---
 
@@ -51,6 +51,8 @@ FastBit MCU1 course order. Board: **NUCLEO-F446RE** (the instructor uses an F407
 | 2026-12-01 | Vector table, NVIC, EXTI, SYSCFG, pending-bit clearing | 05 | [day log](days/2026-12-01_vector-table-nvic-exti/README.md) |
 | 2026-12-02 | `volatile`, GPIO must-know concepts, GPIO programming structure (section done) | 06 · 07 | [day log](days/2026-12-02_volatile-gpio-must-know/README.md) |
 | 2026-12-03 | GPIO registers (speed, pulls, IDR, ODR/BSRR), alternate functions, clock control · **MCU1 Part I done** · driver project created · docs shelf | 07 · 08 · 00 | [day log](days/2026-12-03_gpio-registers-driver-start/README.md) |
+| 2026-12-04 | Device header part 1: memory, bus and peripheral base addresses · KB → hex method · USART vs UART | 08 · 05 | [day log](days/2026-12-04_device-header-base-addresses/README.md) |
+| 2026-12-05 | Register structs, RCC struct, clock macros, build ✅ · GPIO driver: handle + config, 10 API prototypes, `.c` skeleton · **code pushed** | 08 · 07 | [day log](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
 
 ---
 
@@ -66,7 +68,8 @@ FastBit MCU1 course order. Board: **NUCLEO-F446RE** (the instructor uses an F407
 | GPIO must-know concepts · GPIO programming structure and registers | ✅ | [07](concepts/07-gpio/README.md) |
 | GPIO registers: SPEED, PULL UP/DOWN, IDR, ODR | ✅ | [07](concepts/07-gpio/README.md) |
 | GPIO alternate function registers · peripheral clock control | ✅ | [07](concepts/07-gpio/README.md) |
-| GPIO driver: header file, register structures, clock control, APIs | ⏭️ next (project created 3 Dec) | [08](concepts/08-driver-development/README.md) → **P1** |
+| GPIO driver: MCU header, register structures, clock macros, handle + config, API prototypes | ✅ 4–5 Dec | [08](concepts/08-driver-development/README.md) → [P1 code](projects/P1-gpio-driver-button-interrupt/README.md) |
+| GPIO driver: API implementation, interrupts, button + LED exercises | ⏭️ next | [08](concepts/08-driver-development/README.md) → **P1** |
 | SPI → I2C → USART | ⬜ | |
 
 **Pending hands-on:** measure HSI ÷4 and HSE ÷2 on D7 (PA8) when the logic analyzer arrives.
@@ -132,7 +135,7 @@ Re-timed on 1–3 Dec 2026 after the wedding weeks. MCU1 runs at 16 lectures a d
 
 | # | Project | Window | Status |
 |---|---|---|---|
-| P1 | Debounced button interrupt toggles an LED, on my own GPIO driver | by Sun 6 Dec | theory done (05–08), driver project created → device header next |
+| P1 | [Debounced button interrupt toggles an LED, on my own GPIO driver](projects/P1-gpio-driver-button-interrupt/README.md) | was Sun 6 Dec · slipped, re-planning | 🟡 device header + driver header + `.c` skeleton done, code on GitHub → function bodies next |
 | P2 | UART + LCD console on the F030 | 7–20 Dec | Not started |
 | P3 | MPU6050 over I2C, streamed over UART at a fixed rate | 21 Dec–3 Jan | Not started |
 | P4 | Tilt angle with a complementary filter | 4–10 Jan | Not started |
@@ -158,7 +161,7 @@ days/
   YYYY-MM-DD_topic/
     README.md             ← what I studied (links), doubts asked (links), bug of the day, handoff
 projects/
-  P1-.../                 ← code + project README (added as projects start)
+  P1-gpio-driver-button-interrupt/  ← CubeIDE project (stm32f4xx_drivers) + README with the code
 site/                     ← builds the searchable website from these notes (no need to edit)
 assets/                   ← the banner at the top of this page
 ```

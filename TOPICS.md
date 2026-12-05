@@ -84,6 +84,7 @@ Concept pages hold the full explanation; day logs show what I did that day.
 | [EXTI: ST's gatekeeper and its 23 lines](concepts/05-interrupts/README.md#exti-sts-gatekeeper-and-its-23-lines) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
 | [Inside one EXTI line: edge, OR, AND, pending](concepts/05-interrupts/README.md#inside-one-exti-line-edge-or-and-pending) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
 | [How GPIO pins reach EXTI: the SYSCFG mux](concepts/05-interrupts/README.md#how-gpio-pins-reach-exti-the-syscfg-mux) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
+| [SYSCFG and EXTI as a team: the selector switch and the watchman](concepts/05-interrupts/README.md#syscfg-and-exti-as-a-team-the-selector-switch-and-the-watchman) | [2026-12-04](days/2026-12-04_device-header-base-addresses/README.md) |
 | [EXTI registers on the F446](concepts/05-interrupts/README.md#exti-registers-on-the-f446) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
 | [Write 1 to clear: how the pending bit works](concepts/05-interrupts/README.md#write-1-to-clear-how-the-pending-bit-works) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
 | [P1 setup checklist](concepts/05-interrupts/README.md#p1-setup-checklist) | [2026-12-01](days/2026-12-01_vector-table-nvic-exti/README.md) |
@@ -118,6 +119,7 @@ Concept pages hold the full explanation; day logs show what I did that day.
 | [Analog mode and unused pins](concepts/07-gpio/README.md#analog-mode-and-unused-pins) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
 | [GPIO programming structure: one register set per port](concepts/07-gpio/README.md#gpio-programming-structure-one-register-set-per-port) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
 | [Ports and pins on my F446 Nucleo](concepts/07-gpio/README.md#ports-and-pins-on-my-f446-nucleo) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
+| [What a port is (and how a function finds a pin)](concepts/07-gpio/README.md#what-a-port-is-and-how-a-function-finds-a-pin) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
 | [MODER: the mode register](concepts/07-gpio/README.md#moder-the-mode-register) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
 | [OTYPER: the output type register](concepts/07-gpio/README.md#otyper-the-output-type-register) | [2026-12-02](days/2026-12-02_volatile-gpio-must-know/README.md) |
 | [OSPEEDR: output speed (slew rate)](concepts/07-gpio/README.md#ospeedr-output-speed-slew-rate) | [2026-12-03](days/2026-12-03_gpio-registers-driver-start/README.md) |
@@ -132,7 +134,7 @@ Concept pages hold the full explanation; day logs show what I did that day.
 | [Peripheral clock control: RCC_AHB1ENR](concepts/07-gpio/README.md#peripheral-clock-control-rcc_ahb1enr) | [2026-12-03](days/2026-12-03_gpio-registers-driver-start/README.md) |
 | [Read it in RM0390](concepts/07-gpio/README.md#read-it-in-rm0390) | [2026-12-03](days/2026-12-03_gpio-registers-driver-start/README.md) |
 
-## [Driver development: architecture, device header, project setup](concepts/08-driver-development/README.md)
+## [Driver development: device header, register structs, GPIO driver APIs](concepts/08-driver-development/README.md)
 
 | Topic | Learned on |
 |---|---|
@@ -143,4 +145,23 @@ Concept pages hold the full explanation; day logs show what I did that day.
 | [Creating the project in STM32CubeIDE](concepts/08-driver-development/README.md#creating-the-project-in-stm32cubeide) | [2026-12-03](days/2026-12-03_gpio-registers-driver-start/README.md) |
 | [No such file or directory: the include path](concepts/08-driver-development/README.md#no-such-file-or-directory-the-include-path) | [2026-12-03](days/2026-12-03_gpio-registers-driver-start/README.md) |
 | [System Workbench videos, CubeIDE screen](concepts/08-driver-development/README.md#system-workbench-videos-cubeide-screen) | [2026-12-03](days/2026-12-03_gpio-registers-driver-start/README.md) |
-| [Read it in RM0390](concepts/08-driver-development/README.md#read-it-in-rm0390) | [2026-12-03](days/2026-12-03_gpio-registers-driver-start/README.md) |
+| [Memory base addresses: flash, SRAM, ROM](concepts/08-driver-development/README.md#memory-base-addresses-flash-sram-rom) | [2026-12-04](days/2026-12-04_device-header-base-addresses/README.md) |
+| [Flash vs SRAM vs ROM, in plain words](concepts/08-driver-development/README.md#flash-vs-sram-vs-rom-in-plain-words) | [2026-12-04](days/2026-12-04_device-header-base-addresses/README.md) |
+| [Hex for addresses: the KB → hex method](concepts/08-driver-development/README.md#hex-for-addresses-the-kb--hex-method) | [2026-12-04](days/2026-12-04_device-header-base-addresses/README.md) |
+| [Bus domain base addresses](concepts/08-driver-development/README.md#bus-domain-base-addresses) | [2026-12-04](days/2026-12-04_device-header-base-addresses/README.md) |
+| [Peripheral base addresses: AHB1, APB1, APB2](concepts/08-driver-development/README.md#peripheral-base-addresses-ahb1-apb1-apb2) | [2026-12-04](days/2026-12-04_device-header-base-addresses/README.md) |
+| [USART vs UART, and naming rules for macros](concepts/08-driver-development/README.md#usart-vs-uart-and-naming-rules-for-macros) | [2026-12-04](days/2026-12-04_device-header-base-addresses/README.md) |
+| [Register addresses: base + offset](concepts/08-driver-development/README.md#register-addresses-base--offset) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
+| [Register definition structs: the stencil](concepts/08-driver-development/README.md#register-definition-structs-the-stencil) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
+| [Peripheral definitions: from number to pointer](concepts/08-driver-development/README.md#peripheral-definitions-from-number-to-pointer) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
+| [The RCC struct and the reserved-gap trap](concepts/08-driver-development/README.md#the-rcc-struct-and-the-reserved-gap-trap) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
+| [RSTR, ENR, LPENR: same bits, three jobs](concepts/08-driver-development/README.md#rstr-enr-lpenr-same-bits-three-jobs) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
+| [Clock enable and disable macros](concepts/08-driver-development/README.md#clock-enable-and-disable-macros) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
+| [Defining is not running](concepts/08-driver-development/README.md#defining-is-not-running) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
+| [The header so far, and the build check](concepts/08-driver-development/README.md#the-header-so-far-and-the-build-check) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
+| [Driver files and who includes whom](concepts/08-driver-development/README.md#driver-files-and-who-includes-whom) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
+| [Handle and configuration structs: WHERE + WHAT](concepts/08-driver-development/README.md#handle-and-configuration-structs-where--what) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
+| [The driver's API menu: 10 functions](concepts/08-driver-development/README.md#the-drivers-api-menu-10-functions) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
+| [Driver source skeleton with doc comments](concepts/08-driver-development/README.md#driver-source-skeleton-with-doc-comments) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
+| [The big picture: how main.c reaches the LED](concepts/08-driver-development/README.md#the-big-picture-how-mainc-reaches-the-led) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
+| [Read it in RM0390](concepts/08-driver-development/README.md#read-it-in-rm0390) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |

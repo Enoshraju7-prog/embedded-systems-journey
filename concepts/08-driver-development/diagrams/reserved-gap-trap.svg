@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 760" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#d3ccba"/></pattern><marker id="a141414" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#141414"/></marker><marker id="a5d5a52" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d5a52"/></marker><marker id="a2f4fd8" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f4fd8"/></marker><marker id="a0f7d5f" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7d5f"/></marker><marker id="a6b4fd6" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b4fd6"/></marker><marker id="aa76a00" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a76a00"/></marker><marker id="ac8452a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c8452a"/></marker><marker id="a2e8a3c" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8a3c"/></marker></defs>
+<rect width="1500" height="760" rx="16" fill="#f4efe3"/>
+<rect width="1500" height="760" rx="16" fill="url(#dots)"/>
+<text x="32" y="50" fill="#141414" font-size="28" font-weight="800" letter-spacing="-0.8" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">The reserved-gap trap in RCC_RegDef_t</text>
+<text xml:space="preserve" x="32" y="75" fill="#5d5a52" font-size="14" text-anchor="start" font-weight="500" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">RM0390 §6.3.28 · a reserved slot still takes 4 bytes · skip it and every later member slides up</text>
+<rect x="1234.2" y="25" width="240.79999999999998" height="30" rx="15" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="1231.2" y="22" width="240.79999999999998" height="30" rx="15" fill="#fbe6a2" stroke="#141414" stroke-width="2"/>
+<text x="1351.6" y="42" fill="#141414" font-size="11.5" font-weight="700" letter-spacing="1.6" text-anchor="middle" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">FASTBIT MCU1 · NUCLEO-F446RE</text>
+<rect x="38" y="116" width="702" height="520" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="32" y="110" width="702" height="520" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="50" y="126" width="18" height="18" rx="4" fill="#d6f0c9" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="78" y="141" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">With the RESERVED placeholders ✓</text>
+<text xml:space="preserve" x="72" y="176" fill="#5d5a52" font-size="12" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">your struct member</text>
+<text xml:space="preserve" x="332" y="176" fill="#5d5a52" font-size="12" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">lands at</text>
+<text xml:space="preserve" x="482" y="176" fill="#5d5a52" font-size="12" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">real register there</text>
+<rect x="62" y="192" width="240" height="44" rx="8" fill="#dfe5ff" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="182" y="220" fill="#141414" font-size="14.5" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">APB2RSTR</text>
+<text xml:space="preserve" x="362" y="220" fill="#5d5a52" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x24</text>
+<line x1="404" y1="214" x2="470" y2="214" stroke="#2e8a3c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a2e8a3c)"/>
+<rect x="472" y="192" width="232" height="44" rx="8" fill="#d6f0c9" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="588" y="220" fill="#141414" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">APB2RSTR</text>
+<rect x="62" y="256" width="240" height="44" rx="8" fill="#efeadd" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="182" y="284" fill="#141414" font-size="14.5" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">RESERVED1[0]</text>
+<text xml:space="preserve" x="362" y="284" fill="#5d5a52" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x28</text>
+<line x1="404" y1="278" x2="470" y2="278" stroke="#2e8a3c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a2e8a3c)"/>
+<rect x="472" y="256" width="232" height="44" rx="8" fill="#d6f0c9" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="588" y="284" fill="#141414" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">(reserved)</text>
+<rect x="62" y="320" width="240" height="44" rx="8" fill="#efeadd" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="182" y="348" fill="#141414" font-size="14.5" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">RESERVED1[1]</text>
+<text xml:space="preserve" x="362" y="348" fill="#5d5a52" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x2C</text>
+<line x1="404" y1="342" x2="470" y2="342" stroke="#2e8a3c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a2e8a3c)"/>
+<rect x="472" y="320" width="232" height="44" rx="8" fill="#d6f0c9" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="588" y="348" fill="#141414" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">(reserved)</text>
+<rect x="62" y="384" width="240" height="44" rx="8" fill="#dfe5ff" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="182" y="412" fill="#141414" font-size="14.5" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB1ENR</text>
+<text xml:space="preserve" x="362" y="412" fill="#5d5a52" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x30</text>
+<line x1="404" y1="406" x2="470" y2="406" stroke="#2e8a3c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a2e8a3c)"/>
+<rect x="472" y="384" width="232" height="44" rx="8" fill="#d6f0c9" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="588" y="412" fill="#141414" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB1ENR</text>
+<rect x="62" y="448" width="240" height="44" rx="8" fill="#dfe5ff" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="182" y="476" fill="#141414" font-size="14.5" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB2ENR</text>
+<text xml:space="preserve" x="362" y="476" fill="#5d5a52" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x34</text>
+<line x1="404" y1="470" x2="470" y2="470" stroke="#2e8a3c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a2e8a3c)"/>
+<rect x="472" y="448" width="232" height="44" rx="8" fill="#d6f0c9" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="588" y="476" fill="#141414" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB2ENR</text>
+<rect x="62" y="512" width="240" height="44" rx="8" fill="#dfe5ff" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="182" y="540" fill="#141414" font-size="14.5" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB3ENR</text>
+<text xml:space="preserve" x="362" y="540" fill="#5d5a52" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x38</text>
+<line x1="404" y1="534" x2="470" y2="534" stroke="#2e8a3c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a2e8a3c)"/>
+<rect x="472" y="512" width="232" height="44" rx="8" fill="#d6f0c9" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="588" y="540" fill="#141414" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB3ENR</text>
+<rect x="772" y="116" width="702" height="520" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="766" y="110" width="702" height="520" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="784" y="126" width="18" height="18" rx="4" fill="#fbd2c4" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="812" y="141" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Placeholders forgotten ✗</text>
+<text xml:space="preserve" x="806" y="176" fill="#5d5a52" font-size="12" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">your struct member</text>
+<text xml:space="preserve" x="1066" y="176" fill="#5d5a52" font-size="12" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">lands at</text>
+<text xml:space="preserve" x="1216" y="176" fill="#5d5a52" font-size="12" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">real register there</text>
+<rect x="796" y="192" width="240" height="44" rx="8" fill="#dfe5ff" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="916" y="220" fill="#141414" font-size="14.5" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">APB2RSTR</text>
+<text xml:space="preserve" x="1096" y="220" fill="#5d5a52" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x24</text>
+<line x1="1138" y1="214" x2="1204" y2="214" stroke="#2e8a3c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a2e8a3c)"/>
+<rect x="1206" y="192" width="232" height="44" rx="8" fill="#d6f0c9" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="1322" y="220" fill="#141414" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">APB2RSTR</text>
+<rect x="796" y="256" width="240" height="44" rx="8" fill="#dfe5ff" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="916" y="284" fill="#141414" font-size="14.5" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB1ENR</text>
+<text xml:space="preserve" x="1096" y="284" fill="#5d5a52" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x28</text>
+<line x1="1138" y1="278" x2="1204" y2="278" stroke="#c8452a" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ac8452a)"/>
+<rect x="1206" y="256" width="232" height="44" rx="8" fill="#fbd2c4" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="1322" y="284" fill="#141414" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">(reserved)</text>
+<rect x="796" y="320" width="240" height="44" rx="8" fill="#dfe5ff" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="916" y="348" fill="#141414" font-size="14.5" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB2ENR</text>
+<text xml:space="preserve" x="1096" y="348" fill="#5d5a52" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x2C</text>
+<line x1="1138" y1="342" x2="1204" y2="342" stroke="#c8452a" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ac8452a)"/>
+<rect x="1206" y="320" width="232" height="44" rx="8" fill="#fbd2c4" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="1322" y="348" fill="#141414" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">(reserved)</text>
+<rect x="796" y="384" width="240" height="44" rx="8" fill="#dfe5ff" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="916" y="412" fill="#141414" font-size="14.5" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB3ENR</text>
+<text xml:space="preserve" x="1096" y="412" fill="#5d5a52" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x30</text>
+<line x1="1138" y1="406" x2="1204" y2="406" stroke="#c8452a" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ac8452a)"/>
+<rect x="1206" y="384" width="232" height="44" rx="8" fill="#fbd2c4" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="1322" y="412" fill="#141414" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB1ENR</text>
+<rect x="796" y="448" width="240" height="44" rx="8" fill="#efeadd" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="916" y="476" fill="#141414" font-size="14.5" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">RESERVED2</text>
+<text xml:space="preserve" x="1096" y="476" fill="#5d5a52" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x34</text>
+<line x1="1138" y1="470" x2="1204" y2="470" stroke="#c8452a" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ac8452a)"/>
+<rect x="1206" y="448" width="232" height="44" rx="8" fill="#fbd2c4" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="1322" y="476" fill="#141414" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB2ENR</text>
+<rect x="796" y="512" width="240" height="44" rx="8" fill="#dfe5ff" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="916" y="540" fill="#141414" font-size="14.5" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">APB1ENR</text>
+<text xml:space="preserve" x="1096" y="540" fill="#5d5a52" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x38</text>
+<line x1="1138" y1="534" x2="1204" y2="534" stroke="#c8452a" stroke-width="2.5" stroke-linecap="round" marker-end="url(#ac8452a)"/>
+<rect x="1206" y="512" width="232" height="44" rx="8" fill="#fbd2c4" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="1322" y="540" fill="#141414" font-size="14" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB3ENR</text>
+<text xml:space="preserve" x="64" y="670" fill="#c8452a" font-size="15" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Forgotten gap → RCC-&gt;AHB1ENR writes 0x4002_3828 (reserved), the GPIO clock never turns on, the LED never lights.</text>
+<text xml:space="preserve" x="64" y="700" fill="#141414" font-size="14" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Check: count members × 4. AHB1ENR is member 12 (from 0) → 12 × 4 = 48 = 0x30 ✓   (an array [2] counts as 2)</text>
+<text xml:space="preserve" x="64" y="728" fill="#5d5a52" font-size="13.5" text-anchor="start" font-weight="500" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Same rule for every peripheral with holes in its register map.</text>
+</svg>

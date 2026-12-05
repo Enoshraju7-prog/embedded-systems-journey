@@ -4,7 +4,7 @@
 
 **Board:** NUCLEO-F446RE (STM32F446RET6 · Cortex-M4F · 180 MHz) · **Course:** FastBit MCU1 · **Instructor's board:** STM32F407 Discovery (differences called out)
 
-**Learned on:** [2026-12-01](../../days/2026-12-01_vector-table-nvic-exti/README.md)
+**Learned on:** [2026-12-01](../../days/2026-12-01_vector-table-nvic-exti/README.md) · [2026-12-04](../../days/2026-12-04_device-header-base-addresses/README.md)
 
 **Instructor's board vs mine**
 
@@ -33,6 +33,7 @@
 - [EXTI: ST's gatekeeper and its 23 lines](#exti-sts-gatekeeper-and-its-23-lines) <sub>2026-12-01</sub>
 - [Inside one EXTI line: edge, OR, AND, pending](#inside-one-exti-line-edge-or-and-pending) <sub>2026-12-01</sub>
 - [How GPIO pins reach EXTI: the SYSCFG mux](#how-gpio-pins-reach-exti-the-syscfg-mux) <sub>2026-12-01</sub>
+- [SYSCFG and EXTI as a team: the selector switch and the watchman](#syscfg-and-exti-as-a-team-the-selector-switch-and-the-watchman) <sub>2026-12-04</sub>
 - [EXTI registers on the F446](#exti-registers-on-the-f446) <sub>2026-12-01</sub>
 - [Write 1 to clear: how the pending bit works](#write-1-to-clear-how-the-pending-bit-works) <sub>2026-12-01</sub>
 - [P1 setup checklist](#p1-setup-checklist) <sub>2026-12-01</sub>
@@ -331,6 +332,44 @@ flowchart LR
 5. Write the **handler**
 6. Unmask: **IMR**
 7. Enable the IRQ in the **NVIC**
+
+---
+
+## SYSCFG and EXTI as a team: the selector switch and the watchman
+
+<sub>📅 2026-12-04 · [day log](../../days/2026-12-04_device-header-base-addresses/README.md) · my doubt: "SYSCFG and EXTI work as a team? explain more easily"</sub>
+
+**The problem**
+→ Button B1 is on **PC13**, but PA13, PB13, PC13 … PH13 all share **one** interrupt wire: **EXTI line 13**
+→ Only one of those pins can use the line at a time
+
+**Two jobs**
+→ **SYSCFG = the selector switch.** It picks *which port's* pin 13 is connected to line 13 (`SYSCFG_EXTICR4` bits 7:4 = `0010` = port C)
+→ **EXTI = the watchman.** It watches line 13; when the voltage falls (B1 pressed = GND) it raises the interrupt for the NVIC
+
+```
+   PA13  PB13  [PC13]  PD13 ... PH13      ← 8 pins, all "pin 13"
+                  │
+          ┌───────▼────────┐
+          │ SYSCFG switch  │  EXTICR4 = port C   → only PC13 gets through
+          └───────┬────────┘
+                  │
+          ┌───────▼────────┐
+          │ EXTI line 13   │  falling edge?  → yes, button pressed
+          └───────┬────────┘
+                  │
+          ┌───────▼────────┐
+          │ NVIC           │  → runs EXTI15_10_IRQHandler()
+          └───────┬────────┘
+                  ▼
+           my code: toggle LD2
+```
+
+**Why they sit next to each other in memory**
+→ Two halves of one job, so ST placed them side by side on APB2: SYSCFG at `0x4001_3800`, EXTI right after at `0x4001_3C00` (found while writing the device header, [concept 08](../08-driver-development/README.md#peripheral-base-addresses-ahb1-apb1-apb2))
+→ Both need setting up for the button interrupt. Forget SYSCFG (or its clock, RCC_APB2ENR bit 14) and EXTI watches **port A**'s pin 13 instead: no interrupt, no error
+
+**Explain to a friend** → 8 houses share one doorbell wire. SYSCFG is the switch deciding whose button is plugged in (house C). EXTI is the bell that rings for the CPU when that button is pressed.
 
 ---
 

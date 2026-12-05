@@ -5,7 +5,7 @@
 **Board:** NUCLEO-F446RE (STM32F446RET6, LQFP64) · **Course:** FastBit MCU1 → *GPIO Must know concepts* · *GPIO Programming structure and Registers* · *GPIO Registers: SPEED, PULL UP/DOWN, IDR and ODR* · **Instructor's board:** STM32F407 Discovery (LQFP100, RM0090)
 **Docs:** [RM0390 GPIO chapter (§7)](https://docs.dirba.io/rm0390-stm32f446/07-general-purpose-i-os-gpio/) · [all links](#read-it-in-rm0390) · STM32F446 datasheet (pinout, I/O static characteristics) · UM1724 (LD2 = PA5, B1 = PC13)
 
-**Learned on:** [2026-12-02](../../days/2026-12-02_volatile-gpio-must-know/README.md) · [2026-12-03](../../days/2026-12-03_gpio-registers-driver-start/README.md)
+**Learned on:** [2026-12-02](../../days/2026-12-02_volatile-gpio-must-know/README.md) · [2026-12-03](../../days/2026-12-03_gpio-registers-driver-start/README.md) · [2026-12-05](../../days/2026-12-05_register-structs-gpio-driver-apis/README.md)
 
 | | Instructor's F407 Discovery | My F446 Nucleo |
 |---|---|---|
@@ -39,6 +39,7 @@
 - [Analog mode and unused pins](#analog-mode-and-unused-pins)
 - [GPIO programming structure: one register set per port](#gpio-programming-structure-one-register-set-per-port)
 - [Ports and pins on my F446 Nucleo](#ports-and-pins-on-my-f446-nucleo)
+- [What a port is (and how a function finds a pin)](#what-a-port-is-and-how-a-function-finds-a-pin)
 - [MODER: the mode register](#moder-the-mode-register)
 - [OTYPER: the output type register](#otyper-the-output-type-register)
 
@@ -406,6 +407,28 @@ My chip is the **64-pin** package, so not every port is bonded out:
 | GPIOE–G | not bonded out on 64-pin | they exist in the chip family |
 
 **🚫 Pins I must not repurpose:** PA13/PA14 (I lose the debugger), PA2/PA3 (serial console), PH0 (HSE clock), PC14/PC15 (LSE)
+
+---
+
+## What a port is (and how a function finds a pin)
+
+<sub>📅 2026-12-05 · [day log](../../days/2026-12-05_register-structs-gpio-driver-apis/README.md) · my doubt: "what is a port? GPIOA register port? RCC contains GPIOAEN bit, GPIOA contains speed, MODER, right?"</sub>
+
+![Port and pins](diagrams/port-and-pins.svg)
+
+→ **Port** = a group of **16 pins** sharing **one register block**. Port A = PA0–PA15 = `GPIOA` at `0x4002_0000`
+→ **RCC_AHB1ENR** has **one power switch per port** (GPIOAEN = bit 0, GPIOCEN = bit 2): yes, that's where the clock lives
+→ The **GPIOA block** holds MODER, OTYPER, OSPEEDR, PUPDR, IDR, ODR, BSRR, LCKR, AFR: yes, that's where speed and mode live
+→ **One register covers all 16 pins**; each pin owns a slice: PA5 = MODER bits 11:10, ODR bit 5, AFR[0] bits 23:20
+
+| On my Nucleo | Pin | Port block | RCC bit |
+|---|---|---|---|
+| LD2 (green LED) | PA**5** | GPIOA `0x4002_0000` | AHB1ENR bit **0** |
+| B1 (blue button) | PC**13** | GPIOC `0x4002_0800` | AHB1ENR bit **2** |
+
+→ So a driver call like `GPIO_WriteToOutputPin(GPIOA, 5, 1)` = **port** (which block) + **pin** (which slice) → see the [driver API menu](../08-driver-development/README.md#the-drivers-api-menu-10-functions)
+
+**Explain to a friend** → RCC is the main switch for each building. A port is a building with 16 flats (pins); its registers are control panels with one row of switches per flat.
 
 ---
 

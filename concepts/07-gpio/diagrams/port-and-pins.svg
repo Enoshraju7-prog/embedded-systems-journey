@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 640" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#d3ccba"/></pattern><marker id="a141414" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#141414"/></marker><marker id="a5d5a52" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d5a52"/></marker><marker id="a2f4fd8" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f4fd8"/></marker><marker id="a0f7d5f" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7d5f"/></marker><marker id="a6b4fd6" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b4fd6"/></marker><marker id="aa76a00" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a76a00"/></marker><marker id="ac8452a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c8452a"/></marker><marker id="a2e8a3c" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8a3c"/></marker></defs>
+<rect width="1500" height="640" rx="16" fill="#f4efe3"/>
+<rect width="1500" height="640" rx="16" fill="url(#dots)"/>
+<text x="32" y="50" fill="#141414" font-size="28" font-weight="800" letter-spacing="-0.8" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">What a port is: 16 pins, one set of registers</text>
+<text xml:space="preserve" x="32" y="75" fill="#5d5a52" font-size="14" text-anchor="start" font-weight="500" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">port A = PA0…PA15 = the GPIOA block · RCC_AHB1ENR has one power switch per port</text>
+<rect x="1234.2" y="25" width="240.79999999999998" height="30" rx="15" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="1231.2" y="22" width="240.79999999999998" height="30" rx="15" fill="#fbe6a2" stroke="#141414" stroke-width="2"/>
+<text x="1351.6" y="42" fill="#141414" font-size="11.5" font-weight="700" letter-spacing="1.6" text-anchor="middle" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">FASTBIT MCU1 · NUCLEO-F446RE</text>
+<rect x="38" y="116" width="420" height="500" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="32" y="110" width="420" height="500" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="50" y="126" width="18" height="18" rx="4" fill="#fbe6a2" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="78" y="141" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">RCC_AHB1ENR</text>
+<text xml:space="preserve" x="52" y="164" fill="#a76a00" font-size="12.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">one bit per port</text>
+<rect x="64" y="190" width="356" height="38" rx="8" fill="#c8efe0" stroke="#141414" stroke-width="1.6"/>
+<text xml:space="preserve" x="84" y="215" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">bit 0</text>
+<text xml:space="preserve" x="170" y="215" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIOAEN</text>
+<text xml:space="preserve" x="400" y="215" fill="#0f7d5f" font-size="13" text-anchor="end" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">1 (P1)</text>
+<rect x="64" y="238" width="356" height="38" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="1.6"/>
+<text xml:space="preserve" x="84" y="263" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">bit 1</text>
+<text xml:space="preserve" x="170" y="263" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIOBEN</text>
+<text xml:space="preserve" x="400" y="263" fill="#5d5a52" font-size="13" text-anchor="end" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0</text>
+<rect x="64" y="286" width="356" height="38" rx="8" fill="#c8efe0" stroke="#141414" stroke-width="1.6"/>
+<text xml:space="preserve" x="84" y="311" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">bit 2</text>
+<text xml:space="preserve" x="170" y="311" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIOCEN</text>
+<text xml:space="preserve" x="400" y="311" fill="#0f7d5f" font-size="13" text-anchor="end" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">1 (P1)</text>
+<rect x="64" y="334" width="356" height="38" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="1.6"/>
+<text xml:space="preserve" x="84" y="359" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">bit 3</text>
+<text xml:space="preserve" x="170" y="359" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIODEN</text>
+<text xml:space="preserve" x="400" y="359" fill="#5d5a52" font-size="13" text-anchor="end" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0</text>
+<rect x="64" y="382" width="356" height="38" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="1.6"/>
+<text xml:space="preserve" x="84" y="407" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">bit 4</text>
+<text xml:space="preserve" x="170" y="407" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIOEEN</text>
+<text xml:space="preserve" x="400" y="407" fill="#5d5a52" font-size="13" text-anchor="end" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0</text>
+<rect x="64" y="430" width="356" height="38" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="1.6"/>
+<text xml:space="preserve" x="84" y="455" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">bit 5</text>
+<text xml:space="preserve" x="170" y="455" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIOFEN</text>
+<text xml:space="preserve" x="400" y="455" fill="#5d5a52" font-size="13" text-anchor="end" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0</text>
+<rect x="64" y="478" width="356" height="38" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="1.6"/>
+<text xml:space="preserve" x="84" y="503" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">bit 6</text>
+<text xml:space="preserve" x="170" y="503" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIOGEN</text>
+<text xml:space="preserve" x="400" y="503" fill="#5d5a52" font-size="13" text-anchor="end" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0</text>
+<rect x="64" y="526" width="356" height="38" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="1.6"/>
+<text xml:space="preserve" x="84" y="551" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">bit 7</text>
+<text xml:space="preserve" x="170" y="551" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIOHEN</text>
+<text xml:space="preserve" x="400" y="551" fill="#5d5a52" font-size="13" text-anchor="end" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0</text>
+<rect x="486" y="116" width="988" height="500" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="480" y="110" width="988" height="500" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="498" y="126" width="18" height="18" rx="4" fill="#dfe5ff" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="526" y="141" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">GPIOA block @ 0x4002_0000  (port A)</text>
+<text xml:space="preserve" x="510" y="200" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">MODER</text>
+<text xml:space="preserve" x="650" y="200" fill="#5d5a52" font-size="12.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2 bits per pin</text>
+<rect x="790" y="180" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="808" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">15</text>
+<rect x="831" y="180" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="849" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">14</text>
+<rect x="872" y="180" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="890" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">13</text>
+<rect x="913" y="180" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="931" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">12</text>
+<rect x="954" y="180" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="972" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">11</text>
+<rect x="995" y="180" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="1013" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">10</text>
+<rect x="1036" y="180" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="1054" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">9</text>
+<rect x="1077" y="180" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="1095" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">8</text>
+<rect x="1118" y="180" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="1136" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">7</text>
+<rect x="1159" y="180" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="1177" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">6</text>
+<rect x="1200" y="180" width="37" height="30" rx="4" fill="#fbe6a2" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="1218" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">5</text>
+<rect x="1241" y="180" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="1259" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">4</text>
+<rect x="1282" y="180" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="1300" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">3</text>
+<rect x="1323" y="180" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="1341" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">2</text>
+<rect x="1364" y="180" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="1382" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">1</text>
+<rect x="1405" y="180" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="1423" y="170" fill="#5d5a52" font-size="10.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0</text>
+<text xml:space="preserve" x="510" y="246" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">OTYPER</text>
+<text xml:space="preserve" x="650" y="246" fill="#5d5a52" font-size="12.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1 bit per pin</text>
+<rect x="790" y="226" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="831" y="226" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="872" y="226" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="913" y="226" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="954" y="226" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="995" y="226" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1036" y="226" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1077" y="226" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1118" y="226" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1159" y="226" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1200" y="226" width="37" height="30" rx="4" fill="#fbe6a2" stroke="#141414" stroke-width="1.2"/>
+<rect x="1241" y="226" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1282" y="226" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1323" y="226" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1364" y="226" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1405" y="226" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="510" y="292" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">OSPEEDR</text>
+<text xml:space="preserve" x="650" y="292" fill="#5d5a52" font-size="12.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2 bits per pin</text>
+<rect x="790" y="272" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="831" y="272" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="872" y="272" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="913" y="272" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="954" y="272" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="995" y="272" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1036" y="272" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1077" y="272" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1118" y="272" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1159" y="272" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1200" y="272" width="37" height="30" rx="4" fill="#fbe6a2" stroke="#141414" stroke-width="1.2"/>
+<rect x="1241" y="272" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1282" y="272" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1323" y="272" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1364" y="272" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1405" y="272" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="510" y="338" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">PUPDR</text>
+<text xml:space="preserve" x="650" y="338" fill="#5d5a52" font-size="12.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2 bits per pin</text>
+<rect x="790" y="318" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="831" y="318" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="872" y="318" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="913" y="318" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="954" y="318" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="995" y="318" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1036" y="318" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1077" y="318" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1118" y="318" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1159" y="318" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1200" y="318" width="37" height="30" rx="4" fill="#fbe6a2" stroke="#141414" stroke-width="1.2"/>
+<rect x="1241" y="318" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1282" y="318" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1323" y="318" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1364" y="318" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1405" y="318" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="510" y="384" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">IDR / ODR</text>
+<text xml:space="preserve" x="650" y="384" fill="#5d5a52" font-size="12.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1 bit per pin</text>
+<rect x="790" y="364" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="831" y="364" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="872" y="364" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="913" y="364" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="954" y="364" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="995" y="364" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1036" y="364" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1077" y="364" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1118" y="364" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1159" y="364" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1200" y="364" width="37" height="30" rx="4" fill="#fbe6a2" stroke="#141414" stroke-width="1.2"/>
+<rect x="1241" y="364" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1282" y="364" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1323" y="364" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1364" y="364" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1405" y="364" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="510" y="430" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AFR[0]/[1]</text>
+<text xml:space="preserve" x="650" y="430" fill="#5d5a52" font-size="12.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">4 bits per pin</text>
+<rect x="790" y="410" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="831" y="410" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="872" y="410" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="913" y="410" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="954" y="410" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="995" y="410" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1036" y="410" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1077" y="410" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1118" y="410" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1159" y="410" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1200" y="410" width="37" height="30" rx="4" fill="#fbe6a2" stroke="#141414" stroke-width="1.2"/>
+<rect x="1241" y="410" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1282" y="410" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1323" y="410" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1364" y="410" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<rect x="1405" y="410" width="37" height="30" rx="4" fill="#fffdf7" stroke="#141414" stroke-width="1.2"/>
+<text xml:space="preserve" x="510" y="480" fill="#141414" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">every register covers all 16 pins · pin 5 (LD2) gets its own slice in each one:</text>
+<text xml:space="preserve" x="510" y="508" fill="#2f4fd8" font-size="13.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">MODER bits 11:10 · OTYPER bit 5 · OSPEEDR bits 11:10 · PUPDR bits 11:10 · ODR bit 5 · AFR[0] bits 23:20</text>
+<text xml:space="preserve" x="510" y="544" fill="#5d5a52" font-size="13.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">port C (GPIOC @ 0x4002_0800) has the same registers → PC13 = button B1</text>
+<text xml:space="preserve" x="510" y="574" fill="#141414" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIO_WriteToOutputPin(GPIOA, 5, 1)  =  port A (which block) + pin 5 (which slice)</text>
+</svg>

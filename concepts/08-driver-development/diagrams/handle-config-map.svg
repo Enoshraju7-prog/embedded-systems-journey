@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 820" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#d3ccba"/></pattern><marker id="a141414" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#141414"/></marker><marker id="a5d5a52" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d5a52"/></marker><marker id="a2f4fd8" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f4fd8"/></marker><marker id="a0f7d5f" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7d5f"/></marker><marker id="a6b4fd6" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b4fd6"/></marker><marker id="aa76a00" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a76a00"/></marker><marker id="ac8452a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c8452a"/></marker><marker id="a2e8a3c" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8a3c"/></marker></defs>
+<rect width="1500" height="820" rx="16" fill="#f4efe3"/>
+<rect width="1500" height="820" rx="16" fill="url(#dots)"/>
+<text x="32" y="50" fill="#141414" font-size="28" font-weight="800" letter-spacing="-0.8" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">GPIO_Handle_t: WHERE + WHAT</text>
+<text xml:space="preserve" x="32" y="75" fill="#5d5a52" font-size="14" text-anchor="start" font-weight="500" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">the folder main.c fills and hands to GPIO_Init(&amp;handle) · pointer for the port, the settings form kept inside</text>
+<rect x="1234.2" y="25" width="240.79999999999998" height="30" rx="15" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="1231.2" y="22" width="240.79999999999998" height="30" rx="15" fill="#fbe6a2" stroke="#141414" stroke-width="2"/>
+<text x="1351.6" y="42" fill="#141414" font-size="11.5" font-weight="700" letter-spacing="1.6" text-anchor="middle" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">FASTBIT MCU1 · NUCLEO-F446RE</text>
+<rect x="38" y="116" width="640" height="680" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="32" y="110" width="640" height="680" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="50" y="126" width="18" height="18" rx="4" fill="#d6f0c9" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="78" y="141" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">GPIO_Handle_t  led  (lives in SRAM)</text>
+<rect x="64" y="180" width="576" height="96" rx="10" fill="#dfe5ff" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="84" y="212" fill="#2f4fd8" font-size="13" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">WHERE</text>
+<text xml:space="preserve" x="84" y="244" fill="#141414" font-size="16" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIO_RegDef_t *pGPIOx = GPIOA;</text>
+<text xml:space="preserve" x="84" y="266" fill="#5d5a52" font-size="12.5" text-anchor="start" font-weight="500" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">just an address (0x4002_0000), the * means pointer → points at the real registers</text>
+<rect x="64" y="300" width="576" height="460" rx="10" fill="#c8efe0" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="84" y="332" fill="#0f7d5f" font-size="13" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">WHAT</text>
+<text xml:space="preserve" x="84" y="360" fill="#141414" font-size="14.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIO_PinConfig_t GPIO_PinConfig;   (the form, inside — no *)</text>
+<rect x="84" y="388" width="536" height="46" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="1.6"/>
+<text xml:space="preserve" x="100" y="417" fill="#141414" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIO_PinNumber</text>
+<text xml:space="preserve" x="330" y="417" fill="#0f7d5f" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">= 5</text>
+<text xml:space="preserve" x="605" y="417" fill="#2f4fd8" font-size="13" text-anchor="end" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">which pin (0–15)</text>
+<rect x="84" y="446" width="536" height="46" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="1.6"/>
+<text xml:space="preserve" x="100" y="475" fill="#141414" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIO_PinMode</text>
+<text xml:space="preserve" x="330" y="475" fill="#0f7d5f" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">= output</text>
+<text xml:space="preserve" x="605" y="475" fill="#2f4fd8" font-size="13" text-anchor="end" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">→ MODER</text>
+<rect x="84" y="504" width="536" height="46" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="1.6"/>
+<text xml:space="preserve" x="100" y="533" fill="#141414" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIO_PinSpeed</text>
+<text xml:space="preserve" x="330" y="533" fill="#0f7d5f" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">= fast</text>
+<text xml:space="preserve" x="605" y="533" fill="#2f4fd8" font-size="13" text-anchor="end" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">→ OSPEEDR</text>
+<rect x="84" y="562" width="536" height="46" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="1.6"/>
+<text xml:space="preserve" x="100" y="591" fill="#141414" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIO_PinPuPdControl</text>
+<text xml:space="preserve" x="330" y="591" fill="#0f7d5f" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">= none</text>
+<text xml:space="preserve" x="605" y="591" fill="#2f4fd8" font-size="13" text-anchor="end" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">→ PUPDR</text>
+<rect x="84" y="620" width="536" height="46" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="1.6"/>
+<text xml:space="preserve" x="100" y="649" fill="#141414" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIO_PinOPType</text>
+<text xml:space="preserve" x="330" y="649" fill="#0f7d5f" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">= push-pull</text>
+<text xml:space="preserve" x="605" y="649" fill="#2f4fd8" font-size="13" text-anchor="end" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">→ OTYPER</text>
+<rect x="84" y="678" width="536" height="46" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="1.6"/>
+<text xml:space="preserve" x="100" y="707" fill="#141414" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIO_PinAltFunMode</text>
+<text xml:space="preserve" x="330" y="707" fill="#0f7d5f" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">= —</text>
+<text xml:space="preserve" x="605" y="707" fill="#2f4fd8" font-size="13" text-anchor="end" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">→ AFR[0] / AFR[1]</text>
+<rect x="714" y="116" width="760" height="430" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="708" y="110" width="760" height="430" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="726" y="126" width="18" height="18" rx="4" fill="#dfe5ff" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="754" y="141" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">GPIOA registers (the real chip)</text>
+<text xml:space="preserve" x="728" y="164" fill="#2f4fd8" font-size="12.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x4002_0000 · what each field becomes for pin 5</text>
+<rect x="740" y="190" width="170" height="46" rx="8" fill="#dfe5ff" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="825" y="219" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">MODER</text>
+<text xml:space="preserve" x="930" y="219" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">+0x00</text>
+<text xml:space="preserve" x="1010" y="219" fill="#141414" font-size="14" text-anchor="start" font-weight="600" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">bits 11:10 = 01  (output)</text>
+<rect x="740" y="254" width="170" height="46" rx="8" fill="#dfe5ff" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="825" y="283" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">OSPEEDR</text>
+<text xml:space="preserve" x="930" y="283" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">+0x08</text>
+<text xml:space="preserve" x="1010" y="283" fill="#141414" font-size="14" text-anchor="start" font-weight="600" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">bits 11:10 = 10  (fast)</text>
+<rect x="740" y="318" width="170" height="46" rx="8" fill="#dfe5ff" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="825" y="347" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">PUPDR</text>
+<text xml:space="preserve" x="930" y="347" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">+0x0C</text>
+<text xml:space="preserve" x="1010" y="347" fill="#141414" font-size="14" text-anchor="start" font-weight="600" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">bits 11:10 = 00  (no pull)</text>
+<rect x="740" y="382" width="170" height="46" rx="8" fill="#dfe5ff" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="825" y="411" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">OTYPER</text>
+<text xml:space="preserve" x="930" y="411" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">+0x04</text>
+<text xml:space="preserve" x="1010" y="411" fill="#141414" font-size="14" text-anchor="start" font-weight="600" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">bit 5 = 0  (push-pull)</text>
+<rect x="740" y="446" width="170" height="46" rx="8" fill="#dfe5ff" stroke="#141414" stroke-width="1.8"/>
+<text xml:space="preserve" x="825" y="475" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AFR[0]</text>
+<text xml:space="preserve" x="930" y="475" fill="#5d5a52" font-size="13" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">+0x20</text>
+<text xml:space="preserve" x="1010" y="475" fill="#141414" font-size="14" text-anchor="start" font-weight="600" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">bits 23:20  (only in AF mode)</text>
+<polyline points="640.0,228.0 690.0,228.0 690.0,213.0 736.0,213.0" fill="none" stroke="#2f4fd8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4" marker-end="url(#a2f4fd8)"/>
+<rect x="714" y="572" width="760" height="224" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="708" y="566" width="760" height="224" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="726" y="582" width="18" height="18" rx="4" fill="#d6f0c9" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="754" y="597" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Filling it in main.c (dots = go inside)</text>
+<text xml:space="preserve" x="740" y="630" fill="#2f4fd8" font-size="14.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIO_Handle_t led;</text>
+<text xml:space="preserve" x="740" y="658" fill="#2f4fd8" font-size="14.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">led.pGPIOx = GPIOA;</text>
+<text xml:space="preserve" x="740" y="686" fill="#2f4fd8" font-size="14.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">led.GPIO_PinConfig.GPIO_PinNumber = 5;</text>
+<text xml:space="preserve" x="740" y="714" fill="#2f4fd8" font-size="14.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">led.GPIO_PinConfig.GPIO_PinMode   = /* output */;</text>
+<text xml:space="preserve" x="740" y="742" fill="#141414" font-size="14.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIO_Init(&amp;led);   /* &amp; = hand over the folder's address */</text>
+</svg>
