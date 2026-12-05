@@ -135,7 +135,7 @@ Re-timed on 1–3 Dec 2026 after the wedding weeks. MCU1 runs at 16 lectures a d
 
 | # | Project | Window | Status |
 |---|---|---|---|
-| P1 | [Debounced button interrupt toggles an LED, on my own GPIO driver](projects/P1-gpio-driver-button-interrupt/README.md) | was Sun 6 Dec · slipped, re-planning | 🟡 device header + driver header + `.c` skeleton done, code on GitHub → function bodies next |
+| P1 | [Debounced button interrupt toggles an LED, on my own GPIO driver](projects/P1-gpio-driver-button-interrupt/README.md) | **by Wed 9 Dec** (buffer Sat 12 Dec) · moved from Sun 6 Dec | 🟡 device header + driver header + `.c` skeleton done, code on GitHub → function bodies next |
 | P2 | UART + LCD console on the F030 | 7–20 Dec | Not started |
 | P3 | MPU6050 over I2C, streamed over UART at a fixed rate | 21 Dec–3 Jan | Not started |
 | P4 | Tilt angle with a complementary filter | 4–10 Jan | Not started |

@@ -76,7 +76,7 @@
 
 ## Plan update
 
-→ **P1 won't make Sun 6 Dec.** The header and driver skeleton are done; the function bodies, the interrupt and the 50-press test are still ahead. New date to be set against the plan page "Embedded Year 2027"
+→ **P1 moved: Sun 6 Dec → Wed 9 Dec** (buffer Sat 12 Dec). Sun 6 – Tue 8 mornings: driver bodies, LED/button exercises and the GPIO interrupt lectures. Wed 9 evening block: build P1 on the board, debounce, 50-press test, demo video
 
 ---
 
