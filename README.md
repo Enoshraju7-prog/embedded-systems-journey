@@ -128,7 +128,7 @@ Re-timed on Sun 6 Dec 2026 (the plan page "Embedded Year 2027" wins if anything 
 |---|---|---|
 | 11-hour STM32 course (F030R8) | Projects 19–31 (25–26 with MPU6050) | Sun 13 Dec |
 | FastBit MCU1 (F446RE) | 98 / 286 on 6 Dec → 12 a day (5 on Fri) → 160 by Sun 13 Dec → 225 by Sun 20 Dec → 260 by Sat 26 Dec (7 a day in Christmas week) · **stretch: done 19–22 Dec** | Thu 31 Dec |
-| FastBit MCU2 (F446RE) | timers, PWM, clocks only · RTC / low power in Feb only if Sound Eyes runs on a battery · CAN in July | 21 Dec–10 Jan |
+| FastBit MCU2 (F446RE) | full course: clocks, timers, PWM, RTC, low power, CAN | starts Mon 21 Dec |
 | DMA course | | 1–7 Feb |
 | FreeRTOS · MCU3 | after the THD test | |
 | Parked | Cortex-M course · Embedded Linux · Rust | |
