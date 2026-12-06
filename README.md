@@ -119,30 +119,35 @@ Tools: STM32CubeIDE · ST-LINK · multimeter · 24 MHz 8-channel logic analyzer 
 
 ## Plan (fixed deadlines)
 
-Re-timed on 1–3 Dec 2026 after the wedding weeks. MCU1 runs at 16 lectures a day in the 9:30–1:30 block.
+Re-timed on Sun 6 Dec 2026 (the plan page "Embedded Year 2027" wins if anything conflicts). **Re-checked every Sunday** against my actual speed.
+
+**Day:** exams 7:45–12:30 · Block A 12:30–1:30 · German 2:00–2:30 (from 21 Dec) · Block B 2:30–4:30 · DSA 7:30 · Block C 8:15–10:00 · wrap up 10:00
+**No building in exam weeks:** 11–17 Jan · 8–14 Feb · 26 Apr–2 May
 
 | Track | Scope | Done by |
 |---|---|---|
-| 11-hour STM32 course (F030R8) | Projects 4–18 (afternoons, 2:30–4:30) | Sun 6 Dec |
-| | Projects 19–31 (25–26 with MPU6050) | Sun 13 Dec |
-| FastBit MCU1 (F446RE) | GPIO registers → GPIO driver → SPI → I2C → USART | Sat 19 Dec |
-| FastBit MCU2 (F446RE) | starts Mon 21 Dec · lecture 35 by Sun 27 Dec · 105 by Sun 3 Jan · 189 by Sun 10 Jan · no study 11–17 Jan (dMAT week) | Sun 24 Jan |
-| FreeRTOS course | Mastering RTOS: FreeRTOS and STM32Fx | 24 May–6 Jun |
-| ARM Cortex-M course | Embedded Systems Programming on ARM Cortex-M3/M4 | 21 Jun–11 Jul |
-| DSA in C | pointers/arrays/strings → linked lists → bits → stacks/queues/ring buffer → sort/search → trees | every day: 45 min Mon, Wed, Sat · 15 min Tue, Thu, Fri |
+| 11-hour STM32 course (F030R8) | Projects 19–31 (25–26 with MPU6050) | Sun 13 Dec |
+| FastBit MCU1 (F446RE) | 98 / 286 on 6 Dec → 12 a day (5 on Fri) → 160 by Sun 13 Dec → 225 by Sun 20 Dec → 260 by Sat 26 Dec (7 a day in Christmas week) · **stretch: done 19–22 Dec** | Thu 31 Dec |
+| FastBit MCU2 (F446RE) | timers, PWM, clocks only · RTC / low power in Feb only if Sound Eyes runs on a battery · CAN in July | 21 Dec–10 Jan |
+| DMA course | | 1–7 Feb |
+| FreeRTOS · MCU3 | after the THD test | |
+| Parked | Cortex-M course · Embedded Linux · Rust | |
+| DSA in C | pointers/arrays/strings → linked lists → bits → stacks/queues/ring buffer → sort/search → trees | daily at 7:30 |
 
 ## Projects
 
 | # | Project | Window | Status |
 |---|---|---|---|
-| P1 | [Debounced button interrupt toggles an LED, on my own GPIO driver](projects/P1-gpio-driver-button-interrupt/README.md) | **by Wed 9 Dec** (buffer Sat 12 Dec) · moved from Sun 6 Dec | 🟡 device header + driver header + `.c` skeleton done, code on GitHub → function bodies next |
-| P2 | UART + LCD console on the F030 | 7–20 Dec | Not started |
-| P3 | MPU6050 over I2C, streamed over UART at a fixed rate | 21 Dec–3 Jan | Not started |
+| P1 | [Debounced button interrupt toggles an LED, on my own GPIO driver](projects/P1-gpio-driver-button-interrupt/README.md) | **by Sun 13 Dec** | 🟡 header + driver header + `.c` skeleton done, `GPIO_PeriClockControl` written → `GPIO_Init` next |
+| P2 | UART + LCD console on the F030 | 14–20 Dec | Not started |
+| P3 | MPU6050 over I2C, streamed over UART (solder headers first) | 21 Dec–3 Jan | Not started |
 | P4 | Tilt angle with a complementary filter | 4–10 Jan | Not started |
-| P5 | Self-levelling servo platform with PID (demo Sun 31 Jan) | 18–31 Jan | Not started |
-| P6 | Both boards talking over UART and CAN (MCP2515 on the F030), plus the protocol write-up | 8–14 Feb | Not started |
+| P5 | Camera gimbal: 2 axes, PID per axis (demo Sun 31 Jan) | 18–31 Jan | Not started |
+| Sound Eyes v1 | I2S mic + DMA + FFT | 1 Feb–Sun 14 Mar | Not started |
+| Balancing robot | covers M1 (motor control) | 15 Mar–Sun 18 Apr | Not started |
+| Drone | bring-up 19–25 Apr → seesaw rig holds level Sun 30 May → tethered hover after the THD test (late Jun) | 19 Apr → late Jun | Not started |
 
-Later: drone flight controller, tethered quad holds level by Sun 18 Apr (15 Feb–18 Apr) · P7 ADAS emergency braking over CAN, confirmed Sun 11 Apr (19 Apr–16 May) · P8 FreeRTOS version (31 May–20 Jun) · A1 AI edge device (12 Jul–8 Aug) · M1 motor control (16–29 Aug) · Rust moved to after Oct 2027
+After the THD test, one at a time: P8 drone on FreeRTOS (Jul) → CAN block: P6, then P7 or B1 (19 Jul–15 Aug) → Sound Eyes v2 (16 Aug–12 Sep) → MCU3 if time
 
 Every project ships with a 30-second demo video, one measured number (loop time, interrupt latency or RAM), and one bug with its fix.
 

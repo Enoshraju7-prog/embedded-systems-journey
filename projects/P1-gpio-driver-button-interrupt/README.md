@@ -4,7 +4,7 @@
 
 **Board:** NUCLEO-F446RE · **IDE:** STM32CubeIDE 2.x, Empty project `stm32f4xx_drivers` · **Course:** FastBit MCU1 (GPIO driver section)
 **Status (5 Dec 2026):** 🟡 in progress. Device header ✅ · driver header ✅ · driver source skeleton ✅ · function bodies ⬜ · interrupt ⬜ · debounce ⬜ · 50-press test ⬜
-**Window:** **by Wed 9 Dec**, buffer Sat 12 Dec (moved from Sun 6 Dec on 5 Dec: course lectures for the driver bodies and GPIO interrupts come first, Sun 6 – Tue 8)
+**Window:** **by Sun 13 Dec** (re-timed Sun 6 Dec; was Sun 6 Dec, then Wed 9 Dec)
 **Notes behind this code:** [concept 08 · driver development](../../concepts/08-driver-development/README.md) · [concept 07 · GPIO](../../concepts/07-gpio/README.md) · [concept 05 · interrupts](../../concepts/05-interrupts/README.md)
 
 ---

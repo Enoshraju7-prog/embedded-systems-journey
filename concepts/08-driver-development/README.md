@@ -94,7 +94,7 @@ flowchart LR
 
 → Everything includes the header, so it comes first
 → One peripheral at a time: driver → test app → it works on the board → only then the next one
-→ GPIO driver + button interrupt = my project **[P1](../../projects/P1-gpio-driver-button-interrupt/README.md)** (driver in progress; target Wed 9 Dec)
+→ GPIO driver + button interrupt = my project **[P1](../../projects/P1-gpio-driver-button-interrupt/README.md)** (driver in progress; target Sun 13 Dec)
 
 ---
 
