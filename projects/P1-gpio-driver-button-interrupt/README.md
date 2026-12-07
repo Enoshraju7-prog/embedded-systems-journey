@@ -3,7 +3,7 @@
 > B1 (PC13) toggles LD2 (PA5) exactly once per press, through an interrupt, using a GPIO driver I write myself from the registers up. Pass mark: 0 double toggles in 50 presses.
 
 **Board:** NUCLEO-F446RE · **IDE:** STM32CubeIDE 2.x, Empty project `stm32f4xx_drivers` · **Course:** FastBit MCU1 (GPIO driver section)
-**Status (5 Dec 2026):** 🟡 in progress. Device header ✅ · driver header ✅ · driver source skeleton ✅ · function bodies ⬜ · interrupt ⬜ · debounce ⬜ · 50-press test ⬜
+**Status (7 Dec 2026):** 🟡 in progress. Device header ✅ · driver header ✅ · `GPIO_PeriClockControl` ✅ · `GPIO_Init` ✅ (except interrupt modes) · `GPIO_DeInit` ✅ · read/write/toggle ⬜ · interrupt ⬜ · debounce ⬜ · 50-press test ⬜
 **Window:** **by Sun 13 Dec** (re-timed Sun 6 Dec; was Sun 6 Dec, then Wed 9 Dec)
 **Notes behind this code:** [concept 08 · driver development](../../concepts/08-driver-development/README.md) · [concept 07 · GPIO](../../concepts/07-gpio/README.md) · [concept 05 · interrupts](../../concepts/05-interrupts/README.md)
 
@@ -44,7 +44,7 @@ stm32f4xx_drivers/                 ← import into CubeIDE: File → Import → 
 
 ## Code: `drivers/inc/stm32f446xx.h`
 
-<sub>The MCU-specific header, written 4–5 Dec. Every address and offset checked against RM0390. Still to add: clock DI (disable) macros, structs for SYSCFG/EXTI/SPI/I2C/USART, IRQ numbers.</sub>
+<sub>The MCU-specific header, written 4–7 Dec. Every address and offset checked against RM0390. Added 6–7 Dec: GPIO clock DI macros, GPIO reset macros. Still to add: DI macros for the other peripherals, structs for SYSCFG/EXTI/SPI/I2C/USART, IRQ numbers.</sub>
 
 ```c
 /*
@@ -217,6 +217,31 @@ typedef struct
 #define GPIOG_PCLK_EN()     (RCC->AHB1ENR |= (1 << 6))
 #define GPIOH_PCLK_EN()     (RCC->AHB1ENR |= (1 << 7))
 
+/*
+ * Clock DISABLE macros for GPIOx
+ */
+#define GPIOA_PCLK_DI()     (RCC->AHB1ENR &= ~(1 << 0))
+#define GPIOB_PCLK_DI()     (RCC->AHB1ENR &= ~(1 << 1))
+#define GPIOC_PCLK_DI()     (RCC->AHB1ENR &= ~(1 << 2))
+#define GPIOD_PCLK_DI()     (RCC->AHB1ENR &= ~(1 << 3))
+#define GPIOE_PCLK_DI()     (RCC->AHB1ENR &= ~(1 << 4))
+#define GPIOF_PCLK_DI()     (RCC->AHB1ENR &= ~(1 << 5))
+#define GPIOG_PCLK_DI()     (RCC->AHB1ENR &= ~(1 << 6))
+#define GPIOH_PCLK_DI()     (RCC->AHB1ENR &= ~(1 << 7))
+
+
+/*
+ * Macros to reset GPIOx peripherals (RCC_AHB1RSTR: set, then clear)
+ */
+#define GPIOA_REG_RESET()   do{ (RCC->AHB1RSTR |= (1U << 0)); (RCC->AHB1RSTR &= ~(1U << 0)); }while(0)
+#define GPIOB_REG_RESET()   do{ (RCC->AHB1RSTR |= (1U << 1)); (RCC->AHB1RSTR &= ~(1U << 1)); }while(0)
+#define GPIOC_REG_RESET()   do{ (RCC->AHB1RSTR |= (1U << 2)); (RCC->AHB1RSTR &= ~(1U << 2)); }while(0)
+#define GPIOD_REG_RESET()   do{ (RCC->AHB1RSTR |= (1U << 3)); (RCC->AHB1RSTR &= ~(1U << 3)); }while(0)
+#define GPIOE_REG_RESET()   do{ (RCC->AHB1RSTR |= (1U << 4)); (RCC->AHB1RSTR &= ~(1U << 4)); }while(0)
+#define GPIOF_REG_RESET()   do{ (RCC->AHB1RSTR |= (1U << 5)); (RCC->AHB1RSTR &= ~(1U << 5)); }while(0)
+#define GPIOG_REG_RESET()   do{ (RCC->AHB1RSTR |= (1U << 6)); (RCC->AHB1RSTR &= ~(1U << 6)); }while(0)
+#define GPIOH_REG_RESET()   do{ (RCC->AHB1RSTR |= (1U << 7)); (RCC->AHB1RSTR &= ~(1U << 7)); }while(0)
+
 /* I2Cx: RCC_APB1ENR */
 #define I2C1_PCLK_EN()      (RCC->APB1ENR |= (1 << 21))
 #define I2C2_PCLK_EN()      (RCC->APB1ENR |= (1 << 22))
@@ -246,7 +271,7 @@ typedef struct
 
 ## Code: `drivers/inc/stm32f446xx_gpio_driver.h`
 
-<sub>The driver's "menu": what main.c fills in (config + handle) and the 10 functions it can call. Written 5 Dec.</sub>
+<sub>The driver's "menu": what main.c fills in (config + handle), the named values for each setting (6 Dec), and the 10 functions it can call.</sub>
 
 ```c
 /*
@@ -265,12 +290,12 @@ typedef struct
  */
 typedef struct
 {
-    uint8_t GPIO_PinNumber;        /* 0..15                         */
-    uint8_t GPIO_PinMode;          /* input/output/AF/analog → MODER  */
-    uint8_t GPIO_PinSpeed;         /* low..very high         → OSPEEDR */
-    uint8_t GPIO_PinPuPdControl;   /* none/pull-up/pull-down → PUPDR   */
-    uint8_t GPIO_PinOPType;        /* push-pull/open-drain   → OTYPER  */
-    uint8_t GPIO_PinAltFunMode;    /* AF0..AF15              → AFR[0/1] */
+    uint8_t GPIO_PinNumber;        /* possible values from @GPIO_PIN_NUMBERS */
+    uint8_t GPIO_PinMode;          /* possible values from @GPIO_PIN_MODES   */
+    uint8_t GPIO_PinSpeed;         /* possible values from @GPIO_PIN_SPEEDS  */
+    uint8_t GPIO_PinPuPdControl;   /* possible values from @GPIO_PIN_PUPD    */
+    uint8_t GPIO_PinOPType;        /* possible values from @GPIO_PIN_OP_TYPES */
+    uint8_t GPIO_PinAltFunMode;    /* 0..15 (AF number from the datasheet table) */
 } GPIO_PinConfig_t;
 
 /*
@@ -282,7 +307,58 @@ typedef struct
     GPIO_PinConfig_t  GPIO_PinConfig;  /* the pin's settings                        */
 } GPIO_Handle_t;
 
+/*
+ * @GPIO_PIN_NUMBERS
+ */
+#define GPIO_PIN_NO_0       0
+#define GPIO_PIN_NO_1       1
+#define GPIO_PIN_NO_2       2
+#define GPIO_PIN_NO_3       3
+#define GPIO_PIN_NO_4       4
+#define GPIO_PIN_NO_5       5
+#define GPIO_PIN_NO_6       6
+#define GPIO_PIN_NO_7       7
+#define GPIO_PIN_NO_8       8
+#define GPIO_PIN_NO_9       9
+#define GPIO_PIN_NO_10      10
+#define GPIO_PIN_NO_11      11
+#define GPIO_PIN_NO_12      12
+#define GPIO_PIN_NO_13      13
+#define GPIO_PIN_NO_14      14
+#define GPIO_PIN_NO_15      15
 
+/*
+ * @GPIO_PIN_MODES
+ * 0-3 = real MODER values · 4-6 = our own codes for interrupt modes
+ */
+#define GPIO_MODE_IN        0
+#define GPIO_MODE_OUT       1
+#define GPIO_MODE_ALTFN     2
+#define GPIO_MODE_ANALOG    3
+#define GPIO_MODE_IT_FT     4   /* input + interrupt on falling edge  */
+#define GPIO_MODE_IT_RT     5   /* input + interrupt on rising edge   */
+#define GPIO_MODE_IT_RFT    6   /* input + interrupt on both edges    */
+
+/*
+ * @GPIO_PIN_OP_TYPES   (OTYPER)
+ */
+#define GPIO_OP_TYPE_PP     0   /* push-pull  */
+#define GPIO_OP_TYPE_OD     1   /* open-drain */
+
+/*
+ * @GPIO_PIN_SPEEDS   (OSPEEDR)
+ */
+#define GPIO_SPEED_LOW      0
+#define GPIO_SPEED_MEDIUM   1
+#define GPIO_SPEED_FAST     2
+#define GPIO_SPEED_HIGH     3
+
+/*
+ * @GPIO_PIN_PUPD   (PUPDR)
+ */
+#define GPIO_NO_PUPD        0
+#define GPIO_PIN_PU         1   /* pull-up   */
+#define GPIO_PIN_PD         2   /* pull-down */
 /*
  * APIs supported by this driver
  * (parameters and return types: next lecture)
@@ -314,7 +390,7 @@ void GPIO_IRQHandling(uint8_t PinNumber);
 
 ## Code: `drivers/src/stm32f446xx_gpio_driver.c`
 
-<sub>The "kitchen": one doc block per function, bodies still empty (the two read functions return 0 as placeholders). Written 5 Dec.</sub>
+<sub>The "kitchen": `GPIO_PeriClockControl` (6 Dec), `GPIO_Init` and `GPIO_DeInit` (6–7 Dec) written; read/write/toggle/IRQ bodies next. Explained line by line in [concept 08](../../concepts/08-driver-development/README.md#gpio_init-in-full-5-dec7-dec).</sub>
 
 ```c
 /*
@@ -337,8 +413,29 @@ void GPIO_IRQHandling(uint8_t PinNumber);
  *********************************************************************/
 void GPIO_PeriClockControl(GPIO_RegDef_t *pGPIOx, uint8_t EnorDi)
 {
+    if (EnorDi == ENABLE)
+    {
+        if      (pGPIOx == GPIOA) { GPIOA_PCLK_EN(); }
+        else if (pGPIOx == GPIOB) { GPIOB_PCLK_EN(); }
+        else if (pGPIOx == GPIOC) { GPIOC_PCLK_EN(); }
+        else if (pGPIOx == GPIOD) { GPIOD_PCLK_EN(); }
+        else if (pGPIOx == GPIOE) { GPIOE_PCLK_EN(); }
+        else if (pGPIOx == GPIOF) { GPIOF_PCLK_EN(); }
+        else if (pGPIOx == GPIOG) { GPIOG_PCLK_EN(); }
+        else if (pGPIOx == GPIOH) { GPIOH_PCLK_EN(); }   /* F446 stops at H */
+    }
+    else
+    {
+        if      (pGPIOx == GPIOA) { GPIOA_PCLK_DI(); }
+        else if (pGPIOx == GPIOB) { GPIOB_PCLK_DI(); }
+        else if (pGPIOx == GPIOC) { GPIOC_PCLK_DI(); }
+        else if (pGPIOx == GPIOD) { GPIOD_PCLK_DI(); }
+        else if (pGPIOx == GPIOE) { GPIOE_PCLK_DI(); }
+        else if (pGPIOx == GPIOF) { GPIOF_PCLK_DI(); }
+        else if (pGPIOx == GPIOG) { GPIOG_PCLK_DI(); }
+        else if (pGPIOx == GPIOH) { GPIOH_PCLK_DI(); }
+    }
 }
-
 /*********************************************************************
  * @fn          GPIO_Init
  * @brief       Sets up one pin from the settings in the handle
@@ -348,6 +445,46 @@ void GPIO_PeriClockControl(GPIO_RegDef_t *pGPIOx, uint8_t EnorDi)
  *********************************************************************/
 void GPIO_Init(GPIO_Handle_t *pGPIOHandle)
 {
+    uint32_t temp = 0;
+    uint8_t  pin  = pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber;
+
+    /* 1. Mode */
+    if (pGPIOHandle->GPIO_PinConfig.GPIO_PinMode <= GPIO_MODE_ANALOG)
+    {
+        /* non-interrupt modes: input, output, AF, analog */
+        temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinMode << (2 * pin);
+        pGPIOHandle->pGPIOx->MODER &= ~(3U << (2 * pin));   /* empty pin's 2 bits */
+        pGPIOHandle->pGPIOx->MODER |= temp;                 /* put new value in   */
+    }
+    else
+    {
+        /* interrupt modes: later (EXTI) */
+    }
+
+    /* 2. Speed */
+    temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinSpeed << (2 * pin);
+    pGPIOHandle->pGPIOx->OSPEEDR &= ~(3U << (2 * pin));
+    pGPIOHandle->pGPIOx->OSPEEDR |= temp;
+
+    /* 3. Pull-up / pull-down */
+    temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinPuPdControl << (2 * pin);
+    pGPIOHandle->pGPIOx->PUPDR &= ~(3U << (2 * pin));
+    pGPIOHandle->pGPIOx->PUPDR |= temp;
+
+    /* 4. Output type (1 bit per pin, so no × 2) */
+    temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinOPType << pin;
+    pGPIOHandle->pGPIOx->OTYPER &= ~(1U << pin);
+    pGPIOHandle->pGPIOx->OTYPER |= temp;
+
+    /* 5. Alternate function: only if mode == GPIO_MODE_ALTFN (next lecture) */
+    /* 5. Alternate function (only in AF mode, 4 bits per pin) */
+    if (pGPIOHandle->GPIO_PinConfig.GPIO_PinMode == GPIO_MODE_ALTFN)
+    {
+        uint8_t temp1 = pin / 8;   /* 0 → AFR[0] (AFRL), 1 → AFR[1] (AFRH) */
+        uint8_t temp2 = pin % 8;   /* slot inside that register            */
+        pGPIOHandle->pGPIOx->AFR[temp1] &= ~(15U << (4 * temp2));
+        pGPIOHandle->pGPIOx->AFR[temp1] |= (pGPIOHandle->GPIO_PinConfig.GPIO_PinAltFunMode << (4 * temp2));
+    }
 }
 
 /*********************************************************************
@@ -359,6 +496,14 @@ void GPIO_Init(GPIO_Handle_t *pGPIOHandle)
  *********************************************************************/
 void GPIO_DeInit(GPIO_RegDef_t *pGPIOx)
 {
+    if      (pGPIOx == GPIOA) { GPIOA_REG_RESET(); }
+    else if (pGPIOx == GPIOB) { GPIOB_REG_RESET(); }
+    else if (pGPIOx == GPIOC) { GPIOC_REG_RESET(); }
+    else if (pGPIOx == GPIOD) { GPIOD_REG_RESET(); }
+    else if (pGPIOx == GPIOE) { GPIOE_REG_RESET(); }
+    else if (pGPIOx == GPIOF) { GPIOF_REG_RESET(); }
+    else if (pGPIOx == GPIOG) { GPIOG_REG_RESET(); }
+    else if (pGPIOx == GPIOH) { GPIOH_REG_RESET(); }   /* F446 stops at H */
 }
 
 /*********************************************************************
@@ -495,14 +640,14 @@ int main(void)
 | 2026-12-03 | ✅ 0 errors | empty project + include path |
 | 2026-12-05 | ✅ 0 errors, 1 warning | header complete for GPIO + RCC · size: text 712 B, data 0, bss 1568 B |
 | 2026-12-05 | ✅ (host syntax check) | driver `.c` + `.h` compile; struct offsets confirmed with `offsetof` asserts |
+| 2026-12-07 | ✅ 0 errors | `GPIO_PeriClockControl`, `GPIO_Init`, `GPIO_DeInit` written · host test of the bit maths: PA5 output → MODER `0xA800_0400`, PA2 AF7 → AFR[0] `0x0000_0700`, PA9 AF7 → AFR[1] `0x0000_0070` |
 
 ---
 
 ## Next steps
 
-1. Add the clock **DI** macros to `stm32f446xx.h`
-2. Write `GPIO_PeriClockControl` and `GPIO_Init` (MODER, OSPEEDR, PUPDR, OTYPER, AFR)
-3. Read / write / toggle → LED blink test on PA5
-4. Button polling test on PC13
-5. SYSCFG + EXTI structs → `GPIO_IRQConfig`, `GPIO_IRQHandling` → interrupt toggle
-6. Debounce → 50-press test → demo video, measured number, bug write-up
+1. ~~Clock DI macros~~ ✅ · ~~`GPIO_PeriClockControl`, `GPIO_Init`, `GPIO_DeInit`~~ ✅
+2. Read / write / toggle → LED blink test on PA5
+3. Button polling test on PC13
+4. SYSCFG + EXTI structs → `GPIO_IRQConfig`, `GPIO_IRQHandling` → interrupt toggle
+5. Debounce → 50-press test → demo video, measured number, bug write-up

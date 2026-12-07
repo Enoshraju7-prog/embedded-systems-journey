@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 760" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#d3ccba"/></pattern><marker id="a141414" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#141414"/></marker><marker id="a5d5a52" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d5a52"/></marker><marker id="a2f4fd8" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f4fd8"/></marker><marker id="a0f7d5f" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7d5f"/></marker><marker id="a6b4fd6" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b4fd6"/></marker><marker id="aa76a00" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a76a00"/></marker><marker id="ac8452a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c8452a"/></marker><marker id="a2e8a3c" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8a3c"/></marker></defs>
+<rect width="1500" height="760" rx="16" fill="#f4efe3"/>
+<rect width="1500" height="760" rx="16" fill="url(#dots)"/>
+<text x="32" y="50" fill="#141414" font-size="28" font-weight="800" letter-spacing="-0.8" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">The AF block: which register, which box, which number</text>
+<text xml:space="preserve" x="32" y="75" fill="#5d5a52" font-size="14" text-anchor="start" font-weight="500" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">GPIO_Init step 5 · runs only when GPIO_PinMode == GPIO_MODE_ALTFN · AFR = 4 bits per pin</text>
+<rect x="1234.2" y="25" width="240.79999999999998" height="30" rx="15" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="1231.2" y="22" width="240.79999999999998" height="30" rx="15" fill="#fbe6a2" stroke="#141414" stroke-width="2"/>
+<text x="1351.6" y="42" fill="#141414" font-size="11.5" font-weight="700" letter-spacing="1.6" text-anchor="middle" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">FASTBIT MCU1 · NUCLEO-F446RE</text>
+<rect x="38" y="116" width="560" height="620" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="32" y="110" width="560" height="620" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="50" y="126" width="18" height="18" rx="4" fill="#e3dafc" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="78" y="141" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Three questions</text>
+<rect x="60" y="180" width="504" height="150" rx="10" fill="#c8efe0" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="80" y="216" fill="#141414" font-size="18" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">1  Lend the pin?</text>
+<text xml:space="preserve" x="80" y="250" fill="#141414" font-size="15" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">MODER box = 10 (AF mode)</text>
+<text xml:space="preserve" x="80" y="280" fill="#5d5a52" font-size="13.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">your choice: a helper runs it</text>
+<rect x="60" y="350" width="504" height="150" rx="10" fill="#fbe6a2" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="80" y="386" fill="#141414" font-size="18" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">2  To which helper?</text>
+<text xml:space="preserve" x="80" y="420" fill="#141414" font-size="15" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AF number, e.g. 7</text>
+<text xml:space="preserve" x="80" y="450" fill="#5d5a52" font-size="13.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">datasheet DS10693 Table 11:</text>
+<text xml:space="preserve" x="80" y="472" fill="#5d5a52" font-size="13.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">row PA2 → column AF7 = USART2_TX</text>
+<rect x="60" y="520" width="504" height="150" rx="10" fill="#dfe5ff" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="80" y="556" fill="#141414" font-size="18" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">3  Where to write it?</text>
+<text xml:space="preserve" x="80" y="590" fill="#141414" font-size="15" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AFR[pin / 8], box pin % 8</text>
+<text xml:space="preserve" x="80" y="620" fill="#5d5a52" font-size="13.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">bits 4 × (pin % 8) … +3</text>
+<rect x="622" y="116" width="852" height="620" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="616" y="110" width="852" height="620" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="634" y="126" width="18" height="18" rx="4" fill="#dfe5ff" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="662" y="141" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Traced: pin 2 and pin 9, both AF7</text>
+<text xml:space="preserve" x="648" y="186" fill="#2f4fd8" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 2:  2 / 8 = 0 → AFR[0]   ·   2 % 8 = 2 → box 2   ·   bits 11:8</text>
+<text xml:space="preserve" x="648" y="226" fill="#141414" font-size="15" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AFR[0]  (pins 0–7)</text>
+<rect x="648" y="240" width="92" height="44" rx="6" fill="#fffdf7" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="694" y="268" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">----</text>
+<text xml:space="preserve" x="694" y="304" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 7</text>
+<rect x="746" y="240" width="92" height="44" rx="6" fill="#fffdf7" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="792" y="268" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">----</text>
+<text xml:space="preserve" x="792" y="304" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 6</text>
+<rect x="844" y="240" width="92" height="44" rx="6" fill="#fffdf7" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="890" y="268" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">----</text>
+<text xml:space="preserve" x="890" y="304" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 5</text>
+<rect x="942" y="240" width="92" height="44" rx="6" fill="#fffdf7" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="988" y="268" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">----</text>
+<text xml:space="preserve" x="988" y="304" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 4</text>
+<rect x="1040" y="240" width="92" height="44" rx="6" fill="#fffdf7" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="1086" y="268" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">----</text>
+<text xml:space="preserve" x="1086" y="304" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 3</text>
+<rect x="1138" y="240" width="92" height="44" rx="6" fill="#e3dafc" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="1184" y="268" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0111</text>
+<text xml:space="preserve" x="1184" y="304" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 2</text>
+<rect x="1236" y="240" width="92" height="44" rx="6" fill="#fffdf7" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="1282" y="268" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">----</text>
+<text xml:space="preserve" x="1282" y="304" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 1</text>
+<rect x="1334" y="240" width="92" height="44" rx="6" fill="#fffdf7" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="1380" y="268" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">----</text>
+<text xml:space="preserve" x="1380" y="304" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 0</text>
+<text xml:space="preserve" x="648" y="350" fill="#2f4fd8" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 9:  9 / 8 = 1 → AFR[1]   ·   9 % 8 = 1 → box 1   ·   bits 7:4</text>
+<text xml:space="preserve" x="648" y="390" fill="#141414" font-size="15" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AFR[1]  (pins 8–15)</text>
+<rect x="648" y="404" width="92" height="44" rx="6" fill="#fffdf7" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="694" y="432" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">----</text>
+<text xml:space="preserve" x="694" y="468" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 15</text>
+<rect x="746" y="404" width="92" height="44" rx="6" fill="#fffdf7" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="792" y="432" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">----</text>
+<text xml:space="preserve" x="792" y="468" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 14</text>
+<rect x="844" y="404" width="92" height="44" rx="6" fill="#fffdf7" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="890" y="432" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">----</text>
+<text xml:space="preserve" x="890" y="468" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 13</text>
+<rect x="942" y="404" width="92" height="44" rx="6" fill="#fffdf7" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="988" y="432" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">----</text>
+<text xml:space="preserve" x="988" y="468" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 12</text>
+<rect x="1040" y="404" width="92" height="44" rx="6" fill="#fffdf7" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="1086" y="432" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">----</text>
+<text xml:space="preserve" x="1086" y="468" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 11</text>
+<rect x="1138" y="404" width="92" height="44" rx="6" fill="#fffdf7" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="1184" y="432" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">----</text>
+<text xml:space="preserve" x="1184" y="468" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 10</text>
+<rect x="1236" y="404" width="92" height="44" rx="6" fill="#e3dafc" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="1282" y="432" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0111</text>
+<text xml:space="preserve" x="1282" y="468" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 9</text>
+<rect x="1334" y="404" width="92" height="44" rx="6" fill="#fffdf7" stroke="#141414" stroke-width="1.5"/>
+<text xml:space="preserve" x="1380" y="432" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">----</text>
+<text xml:space="preserve" x="1380" y="468" fill="#5d5a52" font-size="11.5" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">pin 8</text>
+<text xml:space="preserve" x="648" y="520" fill="#141414" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AFR[temp1] &amp;= ~(15U &lt;&lt; (4 * temp2));   /* empty the box */</text>
+<text xml:space="preserve" x="648" y="548" fill="#141414" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AFR[temp1] |=  (AF   &lt;&lt; (4 * temp2));   /* write the AF  */</text>
+<text xml:space="preserve" x="648" y="592" fill="#5d5a52" font-size="13.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">right side = a number from your form (SRAM)</text>
+<text xml:space="preserve" x="648" y="616" fill="#5d5a52" font-size="13.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">left side  = the real AFR register (chip)</text>
+<text xml:space="preserve" x="648" y="660" fill="#2e8a3c" font-size="13.5" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">checked: PA2 AF7 → AFR[0] = 0x0000_0700 · PA9 AF7 → AFR[1] = 0x0000_0070</text>
+</svg>

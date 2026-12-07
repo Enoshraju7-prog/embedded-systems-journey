@@ -134,7 +134,7 @@ Concept pages hold the full explanation; day logs show what I did that day.
 | [Peripheral clock control: RCC_AHB1ENR](concepts/07-gpio/README.md#peripheral-clock-control-rcc_ahb1enr) | [2026-12-03](days/2026-12-03_gpio-registers-driver-start/README.md) |
 | [Read it in RM0390](concepts/07-gpio/README.md#read-it-in-rm0390) | [2026-12-03](days/2026-12-03_gpio-registers-driver-start/README.md) |
 
-## [Driver development: device header, register structs, GPIO driver APIs](concepts/08-driver-development/README.md)
+## [Driver development: device header, register structs, GPIO driver](concepts/08-driver-development/README.md)
 
 | Topic | Learned on |
 |---|---|
@@ -164,4 +164,13 @@ Concept pages hold the full explanation; day logs show what I did that day.
 | [The driver's API menu: 10 functions](concepts/08-driver-development/README.md#the-drivers-api-menu-10-functions) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
 | [Driver source skeleton with doc comments](concepts/08-driver-development/README.md#driver-source-skeleton-with-doc-comments) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
 | [The big picture: how main.c reaches the LED](concepts/08-driver-development/README.md#the-big-picture-how-mainc-reaches-the-led) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
+| [GPIO_PeriClockControl: the first real body](concepts/08-driver-development/README.md#gpio_periclockcontrol-the-first-real-body) | [2026-12-06](days/2026-12-06_gpio-periclock-config-macros/README.md) |
+| [Config macros: named values for the form](concepts/08-driver-development/README.md#config-macros-named-values-for-the-form) | [2026-12-06](days/2026-12-06_gpio-periclock-config-macros/README.md) |
+| [GPIO_Init: where a pin lives inside a register](concepts/08-driver-development/README.md#gpio_init-where-a-pin-lives-inside-a-register) | [2026-12-06](days/2026-12-06_gpio-periclock-config-macros/README.md) |
+| [GPIO_Init: clear, then set (never plain =)](concepts/08-driver-development/README.md#gpio_init-clear-then-set-never-plain-) | [2026-12-07](days/2026-12-07_gpio-init-af-deinit/README.md) |
+| [GPIO_Init: the alternate function block](concepts/08-driver-development/README.md#gpio_init-the-alternate-function-block) | [2026-12-07](days/2026-12-07_gpio-init-af-deinit/README.md) |
+| [How to write a member path without help](concepts/08-driver-development/README.md#how-to-write-a-member-path-without-help) | [2026-12-07](days/2026-12-07_gpio-init-af-deinit/README.md) |
+| [GPIO_DeInit and the do-while(0) macro](concepts/08-driver-development/README.md#gpio_deinit-and-the-do-while0-macro) | [2026-12-07](days/2026-12-07_gpio-init-af-deinit/README.md) |
+| [GPIO_Init in full (5 Dec–7 Dec)](concepts/08-driver-development/README.md#gpio_init-in-full-5-dec7-dec) | [2026-12-07](days/2026-12-07_gpio-init-af-deinit/README.md) |
+| [Practice blanks: where I struggled](concepts/08-driver-development/README.md#practice-blanks-where-i-struggled) | [2026-12-07](days/2026-12-07_gpio-init-af-deinit/README.md) |
 | [Read it in RM0390](concepts/08-driver-development/README.md#read-it-in-rm0390) | [2026-12-05](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |

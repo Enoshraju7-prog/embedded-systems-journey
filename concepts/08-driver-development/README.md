@@ -1,11 +1,11 @@
-# Driver development: device header, register structs, GPIO driver APIs
+# Driver development: device header, register structs, GPIO driver
 
 > Part II of MCU1: from knowing the registers to writing my own mini-HAL. The MCU header (addresses, structs, clock macros) and the GPIO driver's menu of functions, all for the F446.
 
 **Board:** NUCLEO-F446RE (STM32F446RET6) · **Course:** FastBit MCU1 → *GPIO driver development overview and project creation* · *MCU specific header file* · *GPIO driver: handle, configuration and API prototypes* · **Instructor's board:** STM32F407 Discovery, System Workbench IDE (I use STM32CubeIDE 2.x)
 **My code:** [stm32f4xx_drivers project](../../projects/P1-gpio-driver-button-interrupt/README.md) · [stm32f446xx.h](../../projects/P1-gpio-driver-button-interrupt/stm32f4xx_drivers/drivers/inc/stm32f446xx.h) · [stm32f446xx_gpio_driver.h](../../projects/P1-gpio-driver-button-interrupt/stm32f4xx_drivers/drivers/inc/stm32f446xx_gpio_driver.h) · [stm32f446xx_gpio_driver.c](../../projects/P1-gpio-driver-button-interrupt/stm32f4xx_drivers/drivers/src/stm32f446xx_gpio_driver.c)
 
-**Learned on:** [2026-12-03](../../days/2026-12-03_gpio-registers-driver-start/README.md) · [2026-12-04](../../days/2026-12-04_device-header-base-addresses/README.md) · [2026-12-05](../../days/2026-12-05_register-structs-gpio-driver-apis/README.md)
+**Learned on:** [2026-12-03](../../days/2026-12-03_gpio-registers-driver-start/README.md) · [2026-12-04](../../days/2026-12-04_device-header-base-addresses/README.md) · [2026-12-05](../../days/2026-12-05_register-structs-gpio-driver-apis/README.md) · [2026-12-06](../../days/2026-12-06_gpio-periclock-config-macros/README.md) · [2026-12-07](../../days/2026-12-07_gpio-init-af-deinit/README.md)
 
 **Start here if lost** → [The big picture](#the-big-picture-how-mainc-reaches-the-led): 5 layers from `main.c` down to the LED, in one diagram.
 
@@ -49,10 +49,21 @@
 - [Driver source skeleton with doc comments](#driver-source-skeleton-with-doc-comments) <sub>2026-12-05</sub>
 - [The big picture: how main.c reaches the LED](#the-big-picture-how-mainc-reaches-the-led) <sub>2026-12-05</sub>
 
+**6–7 Dec · writing the driver bodies**
+- [GPIO_PeriClockControl: the first real body](#gpio_periclockcontrol-the-first-real-body) <sub>2026-12-06</sub>
+- [Config macros: named values for the form](#config-macros-named-values-for-the-form) <sub>2026-12-06</sub>
+- [GPIO_Init: where a pin lives inside a register](#gpio_init-where-a-pin-lives-inside-a-register) <sub>2026-12-06</sub>
+- [GPIO_Init: clear, then set (never plain =)](#gpio_init-clear-then-set-never-plain-) <sub>2026-12-07</sub>
+- [GPIO_Init: the alternate function block](#gpio_init-the-alternate-function-block) <sub>2026-12-07</sub>
+- [How to write a member path without help](#how-to-write-a-member-path-without-help) <sub>2026-12-07</sub>
+- [GPIO_DeInit and the do-while(0) macro](#gpio_deinit-and-the-do-while0-macro) <sub>2026-12-07</sub>
+- [GPIO_Init in full (5 Dec–7 Dec)](#gpio_init-in-full-5-dec7-dec) <sub>2026-12-07</sub>
+- [Practice blanks: where I struggled](#practice-blanks-where-i-struggled) <sub>2026-12-07</sub>
+
 **Reference**
 - [Read it in RM0390](#read-it-in-rm0390) <sub>2026-12-05</sub>
 - [Common mistakes](#common-mistakes) <sub>2026-12-05</sub>
-- [Revision quiz](#revision-quiz) <sub>2026-12-05</sub>
+- [Revision quiz](#revision-quiz) <sub>2026-12-07</sub>
 
 ---
 
@@ -995,6 +1006,412 @@ uint8_t GPIO_ReadFromInputPin(GPIO_RegDef_t *pGPIOx, uint8_t PinNumber)
 
 ---
 
+## GPIO_PeriClockControl: the first real body
+
+<sub>📅 2026-12-06 · [day log](../../days/2026-12-06_gpio-periclock-config-macros/README.md)</sub>
+
+**What it does:** asks two questions, then calls one clock macro from the header.
+1. Switch the clock **on** or **off**? (`EnorDi`)
+2. **Which port?** (`pGPIOx`)
+
+```c
+void GPIO_PeriClockControl(GPIO_RegDef_t *pGPIOx, uint8_t EnorDi)
+{
+    if (EnorDi == ENABLE)
+    {
+        if      (pGPIOx == GPIOA) { GPIOA_PCLK_EN(); }
+        else if (pGPIOx == GPIOB) { GPIOB_PCLK_EN(); }
+        else if (pGPIOx == GPIOC) { GPIOC_PCLK_EN(); }
+        else if (pGPIOx == GPIOD) { GPIOD_PCLK_EN(); }
+        else if (pGPIOx == GPIOE) { GPIOE_PCLK_EN(); }
+        else if (pGPIOx == GPIOF) { GPIOF_PCLK_EN(); }
+        else if (pGPIOx == GPIOG) { GPIOG_PCLK_EN(); }
+        else if (pGPIOx == GPIOH) { GPIOH_PCLK_EN(); }   /* F446 stops at H */
+    }
+    else
+    {
+        if      (pGPIOx == GPIOA) { GPIOA_PCLK_DI(); }
+        /* … same ladder with _DI() … */
+        else if (pGPIOx == GPIOH) { GPIOH_PCLK_DI(); }
+    }
+}
+```
+
+→ The lecture leaves the `else` (disable) branch as homework: done above, and it needed the **DI macros** added to `stm32f446xx.h` first (`RCC->AHB1ENR &= ~(1 << n)`)
+→ **Why `pGPIOx == GPIOA` works:** both are pointers holding an address. `==` asks "same address?", so passing `GPIOC` matches only the GPIOC line → `GPIOC_PCLK_EN()` → RCC_AHB1ENR bit 2
+
+**Explain to a friend** → a receptionist with a list: "power on or off? which building?", then flips that building's switch on the RCC panel.
+
+---
+
+## Config macros: named values for the form
+
+<sub>📅 2026-12-06 · [day log](../../days/2026-12-06_gpio-periclock-config-macros/README.md)</sub>
+
+**Why:** `main.c` should write `GPIO_MODE_OUT`, not a mystery `1`. These live in **`stm32f446xx_gpio_driver.h`** (GPIO-only), unlike `ENABLE`/`SET` which every driver shares.
+
+```c
+/* @GPIO_PIN_NUMBERS */
+#define GPIO_PIN_NO_0       0
+/* … GPIO_PIN_NO_1 to GPIO_PIN_NO_14 … */
+#define GPIO_PIN_NO_15      15
+
+/*
+ * @GPIO_PIN_MODES
+ * 0-3 = real MODER values · 4-6 = our own codes for interrupt modes
+ */
+#define GPIO_MODE_IN        0
+#define GPIO_MODE_OUT       1
+#define GPIO_MODE_ALTFN     2
+#define GPIO_MODE_ANALOG    3
+#define GPIO_MODE_IT_FT     4   /* input + interrupt on falling edge */
+#define GPIO_MODE_IT_RT     5   /* input + interrupt on rising edge  */
+#define GPIO_MODE_IT_RFT    6   /* input + interrupt on both edges   */
+
+/* @GPIO_PIN_OP_TYPES (OTYPER) */
+#define GPIO_OP_TYPE_PP     0   /* push-pull  */
+#define GPIO_OP_TYPE_OD     1   /* open-drain */
+
+/* @GPIO_PIN_SPEEDS (OSPEEDR) */
+#define GPIO_SPEED_LOW      0
+#define GPIO_SPEED_MEDIUM   1
+#define GPIO_SPEED_FAST     2
+#define GPIO_SPEED_HIGH     3
+
+/* @GPIO_PIN_PUPD (PUPDR) */
+#define GPIO_NO_PUPD        0
+#define GPIO_PIN_PU         1   /* pull-up   */
+#define GPIO_PIN_PD         2   /* pull-down */
+```
+
+→ Each config member's comment points at its list (`/* possible values from @GPIO_PIN_MODES */`). Search the tag → the allowed values
+→ `GPIO_Init` sets things in this order: **mode → speed → pull-up/down → output type → alternate function**
+
+**⚠️ Modes 4, 5, 6 are not register values**
+→ 0–3 are the real 2-bit MODER values from [concept 07](../07-gpio/README.md#moder-the-mode-register): 00 input, 01 output, 10 AF, 11 analog
+→ MODER can't hold a 4. The course's 4/5/6 mean "**input mode + set up an EXTI interrupt** on this edge"
+→ So `GPIO_Init` checks: mode ≤ 3 → straight into MODER · mode ≥ 4 → interrupt setup (later). For B1 (pressed = GND): **`GPIO_MODE_IT_FT`**
+
+**Does an interrupt need input mode?** (my doubt) → **Yes.**
+
+| Mode | GPIO interrupt? | Why |
+|---|---|---|
+| Input | ✅ | the pin listens to the outside; its signal feeds **both** IDR and EXTI (through SYSCFG) |
+| Output | ✗ (not used) | my code drives the pin, nothing outside to catch |
+| Alternate function | ✗ | the pin belongs to UART/SPI/… |
+| Analog | ✗ | the digital input path is switched off |
+
+→ MODER has no "interrupt" setting: the interrupt part lives in **EXTI's** registers (edge select + unmask) and SYSCFG
+
+---
+
+## GPIO_Init: where a pin lives inside a register
+
+<sub>📅 2026-12-06 · [day log](../../days/2026-12-06_gpio-periclock-config-macros/README.md) · my doubts: "pin 8 → bits 8,9 or 16,17?" and "what if the mode is 00 or 10?"</sub>
+
+![Where a pin lives inside a register](diagrams/register-slots.svg)
+
+**Every pin owns a box. The box width depends on the register:**
+
+| Register | Bits per pin | Pin *n* starts at bit | Mask |
+|---|---|---|---|
+| OTYPER, IDR, ODR | 1 | *n* | `1U` |
+| MODER, OSPEEDR, PUPDR | 2 | 2 × *n* | `3U` (binary 11) |
+| AFR[0] / AFR[1] | 4 | 4 × (*n* % 8) | `15U` (binary 1111) |
+
+→ **Pin 8 in MODER = bits 17:16** (2 × 8 = 16), not bits 9:8
+→ That's all the `2 *` in the code means: "where pin *n*'s box starts"
+
+**The shift carries the whole pattern into the box, unchanged** (pin 5, shift 10)
+
+| Mode | Value | Binary | `value << 10` | Hex |
+|---|---|---|---|---|
+| Input | 0 | 00 | box = 00 | `0x000` |
+| Output | 1 | 01 | box = 01 | `0x400` |
+| AF | 2 | 10 | box = 10 | `0x800` |
+| Analog | 3 | 11 | box = 11 | `0xC00` |
+
+→ 000 → 400 → 800 → C00: the same cycle as the [hex card](#hex-for-addresses-the-kb--hex-method)
+→ Shifting 0 is still 0, so for **input** the "clear" line does all the work
+
+---
+
+## GPIO_Init: clear, then set (never plain =)
+
+<sub>📅 2026-12-06 · 2026-12-07 · [day log](../../days/2026-12-07_gpio-init-af-deinit/README.md) · the lecture's "fatal mistake" update</sub>
+
+![Clear then set](diagrams/clear-then-set.svg)
+
+**The 3 lines for every register**
+
+```c
+temp = value << (2 * pin);                         /* 1. carry the value to the pin's box   */
+pGPIOHandle->pGPIOx->MODER &= ~(3U << (2 * pin));  /* 2. empty that box (others untouched)  */
+pGPIOHandle->pGPIOx->MODER |= temp;                /* 3. drop the value in                  */
+```
+
+**Real example: PA5 → output, starting from GPIOA's reset value**
+
+| Step | MODER | What happened |
+|---|---|---|
+| before | `0xA800_0000` | PA13/14/15 = `10` (AF, the debugger pins), rest input |
+| `&= ~(3U << 10)` | `0xA800_0000` | pin 5's box emptied (it was already 00) |
+| `\|= 1 << 10` | **`0xA800_0400`** ✅ | pin 5 = `01` output, debugger pins untouched |
+| plain `= temp` | `0x0000_0400` ❌ | every other pin wiped → PA13/PA14 become inputs → **CubeIDE loses the board** |
+
+**Why both lines, not just `|=`**
+→ The lecture's first version used `MODER = temp` (wipes everything). The update said "use `|=` everywhere"
+→ But `|=` can only turn bits **on**: changing analog `11` to output `01` with `|=` alone leaves `11`
+→ So: **clear (`&= ~`) first, then set (`|=`)**. The course adds the clear line one lecture later. I had both from the start (6 Dec)
+
+> **Hardware register → never `=`. Clear, then set.** (`temp` is my own variable, so `=` on it is fine.)
+
+**Instructor / caption slips**
+→ "clear with `0x3` shifted by the pin number" → for 2-bit fields it must be **`3U << (2 * pin)`**
+→ "load register" = AF **low** register (AFRL) · "seven pins from zero to seven" = **eight** pins
+
+---
+
+## GPIO_Init: the alternate function block
+
+<sub>📅 2026-12-07 · [day log](../../days/2026-12-07_gpio-init-af-deinit/README.md) · my doubts: "what does `if (mode == ALTFN)` mean?", "where does 7 come from?", "this line trips me up"</sub>
+
+![The AF block](diagrams/afr-box-select.svg)
+
+**Three questions, no code yet**
+1. **Lend the pin?** AF mode = the pin is handed to a hardware helper (USART, SPI, timer…). MODER box = `10` (value **2**, not 3; 3 is analog)
+2. **To which helper?** The **AF number** (0–15), **looked up, never calculated**: datasheet DS10693 **Table 11**, row = your pin, find the job, read the column. **PA2 → USART2_TX is under AF7** (the same row has TIM2_CH3 under AF1)
+3. **Where to write it?** AFR: 4 bits per pin → 8 pins per register → **AFR[0]** for pins 0–7, **AFR[1]** for pins 8–15
+
+```c
+/* 5. Alternate function (only in AF mode, 4 bits per pin) */
+if (pGPIOHandle->GPIO_PinConfig.GPIO_PinMode == GPIO_MODE_ALTFN)
+{
+    uint8_t temp1 = pin / 8;   /* which register: 0 → AFR[0], 1 → AFR[1] */
+    uint8_t temp2 = pin % 8;   /* which box inside it                    */
+    pGPIOHandle->pGPIOx->AFR[temp1] &= ~(15U << (4 * temp2));
+    pGPIOHandle->pGPIOx->AFR[temp1] |= (pGPIOHandle->GPIO_PinConfig.GPIO_PinAltFunMode << (4 * temp2));
+}
+```
+
+| Pin | `pin / 8` | `pin % 8` | Register | Bits |
+|---|---|---|---|---|
+| 2 | 0 | 2 | AFR[0] | 11:8 |
+| 6 | 0 | 6 | AFR[0] | 27:24 |
+| 9 | 1 | 1 | AFR[1] | 7:4 |
+| 13 | 1 | 5 | AFR[1] | 23:20 |
+
+**The line that tripped me up, read right to left**
+→ `pGPIOHandle->GPIO_PinConfig.GPIO_PinAltFunMode` = **not a register**: a number in my form (SRAM), e.g. **7**
+→ `<< (4 * temp2)` = carry it to the pin's box
+→ `pGPIOHandle->pGPIOx->AFR[temp1]` = **the real register** in the chip
+→ `|=` = put it in. Boiled down for PA2: `GPIOA->AFR[0] |= (7 << 8);`
+
+**`==` vs `=`** → `==` **asks** "is the mode AF?" · `=` would **set** it. For an LED (mode = output) the block is skipped and AFR stays untouched.
+
+**Every Init line is "form → register"**
+
+| Read from the form (SRAM) | → | Write to the register (chip) |
+|---|---|---|
+| `GPIO_PinMode` | → | MODER |
+| `GPIO_PinSpeed` | → | OSPEEDR |
+| `GPIO_PinPuPdControl` | → | PUPDR |
+| `GPIO_PinOPType` | → | OTYPER |
+| `GPIO_PinAltFunMode` | → | AFR[0] / AFR[1] |
+
+**Worked example from the application side: PA2 as USART2 TX**
+
+```c
+GPIO_Handle_t tx;
+tx.pGPIOx = GPIOA;                                        /* P[A]2                          */
+tx.GPIO_PinConfig.GPIO_PinNumber      = GPIO_PIN_NO_2;    /* PA[2]                          */
+tx.GPIO_PinConfig.GPIO_PinMode        = GPIO_MODE_ALTFN;  /* lend the pin                   */
+tx.GPIO_PinConfig.GPIO_PinAltFunMode  = 7;                /* Table 11: PA2 → AF7 USART2_TX  */
+tx.GPIO_PinConfig.GPIO_PinOPType      = GPIO_OP_TYPE_PP;
+tx.GPIO_PinConfig.GPIO_PinPuPdControl = GPIO_PIN_PU;      /* UART line idles high           */
+tx.GPIO_PinConfig.GPIO_PinSpeed       = GPIO_SPEED_FAST;
+
+GPIO_PeriClockControl(GPIOA, ENABLE);
+GPIO_Init(&tx);   /* → MODER bits 5:4 = 10, AFR[0] bits 11:8 = 0111 */
+```
+→ Why PA2? On the Nucleo, PA2/PA3 go to the ST-LINK USB (virtual COM port, UM1724): that's how `printf` reaches the Mac
+→ Checked on a host test: PA2 AF7 → `AFR[0] = 0x0000_0700`, PA9 AF7 → `AFR[1] = 0x0000_0070`
+
+**Explain to a friend** → AF mode is lending the pin to a helper. The AF number says which helper. 16 pins × 4-bit boxes need two shelves: `/ 8` picks the shelf, `% 8` the spot.
+
+---
+
+## How to write a member path without help
+
+<sub>📅 2026-12-07 · [day log](../../days/2026-12-07_gpio-init-af-deinit/README.md) · my doubt: "how can I decide `led.GPIO_PinConfig.GPIO_…` without your help?"</sub>
+
+**Don't memorise names. Follow the map: the structs I typed.**
+
+1. **What is my variable?** `GPIO_Handle_t led;` → open `GPIO_Handle_t`
+2. **Which member holds what I want?** A setting → `GPIO_PinConfig` → `led.GPIO_PinConfig`
+3. **Is that member a struct too?** Yes, `GPIO_PinConfig_t` → open it → `GPIO_PinNumber` → `led.GPIO_PinConfig.GPIO_PinNumber`
+4. **Which value?** Its comment says `@GPIO_PIN_NUMBERS` → `GPIO_PIN_NO_5`
+
+```
+led                         ← the folder (GPIO_Handle_t)
+ ├── pGPIOx                 ← WHERE
+ └── GPIO_PinConfig         ← the form (GPIO_PinConfig_t)
+       ├── GPIO_PinNumber
+       ├── GPIO_PinMode
+       └── …
+```
+
+→ **`.` or `->`:** have the thing itself (`led` in main.c) → `.` · have its address (`pGPIOHandle` in the driver) → `->`. Only the first connector changes
+→ **CubeIDE does the remembering:** type `led.` then **Ctrl + Space** → pick from the list → `.` → Ctrl + Space again
+
+---
+
+## GPIO_DeInit and the do-while(0) macro
+
+<sub>📅 2026-12-07 · [day log](../../days/2026-12-07_gpio-init-af-deinit/README.md) · my doubt: "do-while got it, but why does `{ }` break if/else?"</sub>
+
+**What it does:** puts every register of a port back to its reset value, using the **reset switch** RCC_AHB1RSTR (same bit numbers as AHB1ENR, [RSTR/ENR/LPENR](#rstr-enr-lpenr-same-bits-three-jobs)).
+→ **Set, then clear:** writing 1 *holds* the port in reset. 1 → 0 = press and release
+
+```c
+/*
+ * Macros to reset GPIOx peripherals (RCC_AHB1RSTR: set, then clear)   (stm32f446xx.h)
+ */
+#define GPIOA_REG_RESET()   do{ (RCC->AHB1RSTR |= (1U << 0)); (RCC->AHB1RSTR &= ~(1U << 0)); }while(0)
+/* … GPIOB … GPIOG … */
+#define GPIOH_REG_RESET()   do{ (RCC->AHB1RSTR |= (1U << 7)); (RCC->AHB1RSTR &= ~(1U << 7)); }while(0)
+
+void GPIO_DeInit(GPIO_RegDef_t *pGPIOx)
+{
+    if      (pGPIOx == GPIOA) { GPIOA_REG_RESET(); }
+    else if (pGPIOx == GPIOB) { GPIOB_REG_RESET(); }
+    /* … same ladder as GPIO_PeriClockControl … */
+    else if (pGPIOx == GPIOH) { GPIOH_REG_RESET(); }
+}
+```
+
+**`do { … } while(0)`** = a box that lets one macro hold **two** statements and run them **once**. No `;` after `while(0)`: the caller adds it.
+
+**Why not plain `{ … }`?** A macro is copy-paste. Watch what the compiler sees:
+
+```c
+if (x)  { set; clear; };    /* the block, then my ; = an extra empty statement → ends the if */
+else    something();        /* ❌ "else without a previous if"                              */
+
+if (x)  do { set; clear; } while(0);   /* my ; completes the do-while: one clean statement */
+else    something();                   /* ✅                                                */
+```
+
+> Any macro with 2+ statements → wrap it in `do { … } while(0)`.
+
+---
+
+## GPIO_Init in full (5 Dec–7 Dec)
+
+<sub>📅 2026-12-07 · [day log](../../days/2026-12-07_gpio-init-af-deinit/README.md) · copied from my CubeIDE project</sub>
+
+```c
+void GPIO_Init(GPIO_Handle_t *pGPIOHandle)
+{
+    uint32_t temp = 0;
+    uint8_t  pin  = pGPIOHandle->GPIO_PinConfig.GPIO_PinNumber;
+
+    /* 1. Mode */
+    if (pGPIOHandle->GPIO_PinConfig.GPIO_PinMode <= GPIO_MODE_ANALOG)
+    {
+        temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinMode << (2 * pin);
+        pGPIOHandle->pGPIOx->MODER &= ~(3U << (2 * pin));   /* empty pin's 2 bits */
+        pGPIOHandle->pGPIOx->MODER |= temp;                 /* put new value in   */
+    }
+    else
+    {
+        /* interrupt modes: later (EXTI) */
+    }
+
+    /* 2. Speed */
+    temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinSpeed << (2 * pin);
+    pGPIOHandle->pGPIOx->OSPEEDR &= ~(3U << (2 * pin));
+    pGPIOHandle->pGPIOx->OSPEEDR |= temp;
+
+    /* 3. Pull-up / pull-down */
+    temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinPuPdControl << (2 * pin);
+    pGPIOHandle->pGPIOx->PUPDR &= ~(3U << (2 * pin));
+    pGPIOHandle->pGPIOx->PUPDR |= temp;
+
+    /* 4. Output type (1 bit per pin, so no × 2) */
+    temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinOPType << pin;
+    pGPIOHandle->pGPIOx->OTYPER &= ~(1U << pin);
+    pGPIOHandle->pGPIOx->OTYPER |= temp;
+
+    /* 5. Alternate function (only in AF mode, 4 bits per pin) */
+    if (pGPIOHandle->GPIO_PinConfig.GPIO_PinMode == GPIO_MODE_ALTFN)
+    {
+        uint8_t temp1 = pin / 8;   /* 0 → AFR[0] (AFRL), 1 → AFR[1] (AFRH) */
+        uint8_t temp2 = pin % 8;   /* slot inside that register            */
+        pGPIOHandle->pGPIOx->AFR[temp1] &= ~(15U << (4 * temp2));
+        pGPIOHandle->pGPIOx->AFR[temp1] |= (pGPIOHandle->GPIO_PinConfig.GPIO_PinAltFunMode << (4 * temp2));
+    }
+}
+```
+
+→ Status: complete except the **interrupt modes** (4–6), which arrive with EXTI
+→ Build: 0 errors; the only warnings come from the two read functions still returning a placeholder 0
+
+---
+
+## Practice blanks: where I struggled
+
+<sub>📅 2026-12-07 · [day log](../../days/2026-12-07_gpio-init-af-deinit/README.md) · fill these on paper first, then open the answers</sub>
+
+**Blank 1 · clear, then set (MODER, pin `pin`)**
+```c
+temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinMode << ( ____ );
+pGPIOHandle->pGPIOx->MODER ____ ~( ____ << (2 * pin));
+pGPIOHandle->pGPIOx->MODER ____ temp;
+```
+<details><summary>hint</summary>2 bits per pin · the mask for 2 bits · which operator empties, which fills?</details>
+<details><summary>answer</summary><code>2 * pin</code> · <code>&amp;=</code> · <code>3U</code> · <code>|=</code></details>
+
+**Blank 2 · output type (1 bit per pin)**
+```c
+temp = pGPIOHandle->GPIO_PinConfig.GPIO_PinOPType << ____ ;
+pGPIOHandle->pGPIOx->OTYPER &= ~( ____ << pin);
+```
+<details><summary>hint</summary>1-bit boxes: no × 2</details>
+<details><summary>answer</summary><code>pin</code> · <code>1U</code></details>
+
+**Blank 3 · the AF block**
+```c
+if (pGPIOHandle->GPIO_PinConfig.GPIO_PinMode ____ GPIO_MODE_ALTFN)
+{
+    uint8_t temp1 = pin ____ 8;
+    uint8_t temp2 = pin ____ 8;
+    pGPIOHandle->pGPIOx->AFR[ ____ ] &= ~( ____ << (4 * temp2));
+    pGPIOHandle->pGPIOx->AFR[temp1] |= (pGPIOHandle->GPIO_PinConfig. ____ << ( ____ ));
+}
+```
+<details><summary>hint</summary>compare, don't assign · one operator picks the shelf, one the spot · 4-bit mask · the AF number lives in the form</details>
+<details><summary>answer</summary><code>==</code> · <code>/</code> · <code>%</code> · <code>temp1</code> · <code>15U</code> · <code>GPIO_PinAltFunMode</code> · <code>4 * temp2</code></details>
+
+**Blank 4 · DeInit macro**
+```c
+#define GPIOC_REG_RESET()   ____ { (RCC->AHB1RSTR |= (1U << ___)); (RCC->AHB1RSTR &= ~(1U << ___)); } ____
+```
+<details><summary>hint</summary>GPIOC's bit in AHB1RSTR · the two-statement macro wrapper</details>
+<details><summary>answer</summary><code>do</code> · <code>2</code> · <code>2</code> · <code>while(0)</code></details>
+
+**Blank 5 · member path**
+Set LD2's speed to fast: `led. ____ . ____ = ____ ;`
+<details><summary>answer</summary><code>led.GPIO_PinConfig.GPIO_PinSpeed = GPIO_SPEED_FAST;</code></details>
+
+**Blank 6 · numbers**
+→ PA6 to output, starting from `0xA800_0400`: MODER = ____
+→ Pin 13 in MODER uses bits ____ · in AFR: register ____, bits ____
+→ PA3 = USART2_RX: AF number ____ (Table 11), AFR[__] bits ____
+<details><summary>answer</summary><code>0xA800_1400</code> · bits 27:26 · AFR[1], bits 23:20 · AF7, AFR[0] bits 15:12</details>
+
+---
+
 ## The big picture: how main.c reaches the LED
 
 <sub>📅 2026-12-05 · [day log](../../days/2026-12-05_register-structs-gpio-driver-apis/README.md) · my ask: "I'm lost in typedef structs, show the big picture"</sub>
@@ -1071,6 +1488,14 @@ docs.dirba.io is an unofficial HTML copy of RM0390 (auto-converted). For anythin
 → Forgetting `return` in the read functions → warning now, garbage values later
 → Using `float` without enabling the FPU (CPACR) → fault
 
+**Driver bodies (6–7 Dec)**
+→ `MODER = temp` instead of clear + set → other pins wiped, debugger lost on GPIOA
+→ Only `|=` without clearing → old bits survive (`11 | 01 = 11`)
+→ Clear mask `3U << pin` instead of `3U << (2 * pin)` → empties the wrong box (the lecture caption said this)
+→ Writing AFR when the pin isn't in AF mode, or using `=` instead of `==` in that check
+→ Leaving the RSTR bit at 1 → the port stays frozen in reset
+→ Multi-statement macro without `do { } while(0)` → breaks inside `if/else`
+
 ---
 
 ## Revision quiz
@@ -1101,6 +1526,16 @@ docs.dirba.io is an unofficial HTML copy of RM0390 (auto-converted). For anythin
 17. What are the two parts of `GPIO_Handle_t`, and why is only one a pointer?
 18. Which register will `GPIO_DeInit` use? `GPIO_ToggleOutputPin`? `GPIO_ReadFromInputPort`'s return type, and why?
 
+**6–7 Dec**
+19. Why does `GPIO_PeriClockControl`'s else branch need new macros in the header?
+20. Modes 4, 5, 6: what do they mean, and why can't they go into MODER?
+21. Pin 8: which MODER bits? Which AFR register and bits?
+22. Why is `MODER = temp` dangerous on GPIOA specifically?
+23. Why isn't `MODER |= temp` enough on its own?
+24. Where does the AF number come from, and what is it for PA2 as USART2_TX?
+25. In `AFR[temp1] |= (… GPIO_PinAltFunMode << …)`, which side is hardware?
+26. Why does DeInit write 1 and then 0? Why `do { } while(0)`?
+
 <details>
 <summary>Answers</summary>
 
@@ -1122,5 +1557,13 @@ docs.dirba.io is an unofficial HTML copy of RM0390 (auto-converted). For anythin
 16. **No.** It's text pasted where it's used; only a call from code changes the register
 17. `pGPIOx` (WHERE: pointer, because the port registers already exist) + `GPIO_PinConfig` (WHAT: the settings I own, stored inside)
 18. DeInit → **RCC_AHB1RSTR** · Toggle → **ODR** · `uint16_t`, because a port has **16 pins**
+19. The disable branch calls `GPIOx_PCLK_DI()`, which didn't exist until I added the DI macros (`&= ~(1 << n)`)
+20. "Input mode + EXTI interrupt on falling / rising / both edges". MODER is 2 bits (0–3); the interrupt part lives in EXTI + SYSCFG
+21. MODER bits **17:16** · AFR[1], box 0 → bits **3:0**
+22. It wipes every other pin, including **PA13/PA14** (debugger, AF at reset) → the board drops off the debugger
+23. `|=` only turns bits on; `11` → `01` is impossible without clearing first
+24. Datasheet DS10693 **Table 11**: PA2 row, USART2_TX column → **AF7**
+25. The **left** side (`pGPIOx->AFR[temp1]`) is the register; the right side is a number from my form in SRAM
+26. 1 holds the port in reset, 0 releases it (press + release) · `do { } while(0)` lets a macro hold two statements and still behave like one statement in `if/else`
 
 </details>

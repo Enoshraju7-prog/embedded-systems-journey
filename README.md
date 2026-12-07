@@ -37,7 +37,7 @@ FastBit MCU1 course order. Board: **NUCLEO-F446RE** (the instructor uses an F407
 | 05 | [Interrupts: vector table, NVIC, EXTI](concepts/05-interrupts/README.md) | vector table · 0x40 + 4n · weak handlers · NVIC · EXTI lines · SYSCFG mux · SYSCFG + EXTI as a team · write-1-to-clear | button → handler path |
 | 06 | [The `volatile` keyword](concepts/06-volatile/README.md) | why optimized code hangs · the 3 cases · pointer placement · not atomic | |
 | 07 | [GPIO](concepts/07-gpio/README.md) | transistors · floating / pull-up / pull-down · push-pull vs open-drain · real pin structure · input/output/AF/analog · MODER · OTYPER · OSPEEDR · PUPDR · IDR · ODR/BSRR · AF table · AFRL/AFRH · RCC_AHB1ENR · what a port is | 8 diagrams |
-| 08 | [Driver development](concepts/08-driver-development/README.md) | 3 layers · CubeIDE project · **device header**: memory/bus/peripheral bases, KB → hex, register structs, number → pointer, RCC struct + reserved-gap trap, RSTR/ENR/LPENR, clock macros · **GPIO driver**: handle + config, 10-function API menu, big picture | 14 diagrams |
+| 08 | [Driver development](concepts/08-driver-development/README.md) | 3 layers · CubeIDE project · **device header**: memory/bus/peripheral bases, KB → hex, register structs, number → pointer, RCC struct + reserved-gap trap, RSTR/ENR/LPENR, clock macros · **GPIO driver**: handle + config, 10-function API menu, big picture, **driver bodies**: clock control, bit slots, clear-then-set, AF block, DeInit + do-while(0), practice blanks | 17 diagrams |
 
 ---
 
@@ -53,6 +53,8 @@ FastBit MCU1 course order. Board: **NUCLEO-F446RE** (the instructor uses an F407
 | 2026-12-03 | GPIO registers (speed, pulls, IDR, ODR/BSRR), alternate functions, clock control · **MCU1 Part I done** · driver project created · docs shelf | 07 · 08 · 00 | [day log](days/2026-12-03_gpio-registers-driver-start/README.md) |
 | 2026-12-04 | Device header part 1: memory, bus and peripheral base addresses · KB → hex method · USART vs UART | 08 · 05 | [day log](days/2026-12-04_device-header-base-addresses/README.md) |
 | 2026-12-05 | Register structs, RCC struct, clock macros, build ✅ · GPIO driver: handle + config, 10 API prototypes, `.c` skeleton · **code pushed** | 08 · 07 | [day log](days/2026-12-05_register-structs-gpio-driver-apis/README.md) |
+| 2026-12-06 | `GPIO_PeriClockControl` · config macros · `GPIO_Init` part 1 (bit slots, clear then set) · plan re-timed | 08 | [day log](days/2026-12-06_gpio-periclock-config-macros/README.md) |
+| 2026-12-07 | `GPIO_Init` finished (alternate function block) · `GPIO_DeInit` + do-while(0) · practice blanks | 08 | [day log](days/2026-12-07_gpio-init-af-deinit/README.md) |
 
 ---
 
@@ -69,7 +71,8 @@ FastBit MCU1 course order. Board: **NUCLEO-F446RE** (the instructor uses an F407
 | GPIO registers: SPEED, PULL UP/DOWN, IDR, ODR | ✅ | [07](concepts/07-gpio/README.md) |
 | GPIO alternate function registers · peripheral clock control | ✅ | [07](concepts/07-gpio/README.md) |
 | GPIO driver: MCU header, register structures, clock macros, handle + config, API prototypes | ✅ 4–5 Dec | [08](concepts/08-driver-development/README.md) → [P1 code](projects/P1-gpio-driver-button-interrupt/README.md) |
-| GPIO driver: API implementation, interrupts, button + LED exercises | ⏭️ next | [08](concepts/08-driver-development/README.md) → **P1** |
+| GPIO driver: API implementation (clock control, Init, DeInit) | ✅ 6–7 Dec | [08](concepts/08-driver-development/README.md) |
+| GPIO driver: read/write/toggle, interrupts, button + LED exercises | ⏭️ next | [08](concepts/08-driver-development/README.md) → **P1** |
 | SPI → I2C → USART | ⬜ | |
 
 **Pending hands-on:** measure HSI ÷4 and HSE ÷2 on D7 (PA8) when the logic analyzer arrives.
@@ -138,7 +141,7 @@ Re-timed on Sun 6 Dec 2026 (the plan page "Embedded Year 2027" wins if anything 
 
 | # | Project | Window | Status |
 |---|---|---|---|
-| P1 | [Debounced button interrupt toggles an LED, on my own GPIO driver](projects/P1-gpio-driver-button-interrupt/README.md) | **by Sun 13 Dec** | 🟡 header + driver header + `.c` skeleton done, `GPIO_PeriClockControl` written → `GPIO_Init` next |
+| P1 | [Debounced button interrupt toggles an LED, on my own GPIO driver](projects/P1-gpio-driver-button-interrupt/README.md) | **by Sun 13 Dec** | 🟡 header ✅ · `GPIO_PeriClockControl`, `GPIO_Init`, `GPIO_DeInit` written → read/write/toggle next |
 | P2 | UART + LCD console on the F030 | 14–20 Dec | Not started |
 | P3 | MPU6050 over I2C, streamed over UART (solder headers first) | 21 Dec–3 Jan | Not started |
 | P4 | Tilt angle with a complementary filter | 4–10 Jan | Not started |
