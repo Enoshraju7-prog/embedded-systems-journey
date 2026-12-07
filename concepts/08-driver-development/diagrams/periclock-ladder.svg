@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 760" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif" style="font-variant-ligatures:none;font-feature-settings:'calt' 0,'liga' 0">
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#d3ccba"/></pattern><marker id="a141414" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#141414"/></marker><marker id="a5d5a52" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d5a52"/></marker><marker id="a2f4fd8" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f4fd8"/></marker><marker id="a0f7d5f" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f7d5f"/></marker><marker id="a6b4fd6" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b4fd6"/></marker><marker id="aa76a00" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a76a00"/></marker><marker id="ac8452a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c8452a"/></marker><marker id="a2e8a3c" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e8a3c"/></marker></defs>
+<rect width="1500" height="760" rx="16" fill="#f4efe3"/>
+<rect width="1500" height="760" rx="16" fill="url(#dots)"/>
+<text x="32" y="50" fill="#141414" font-size="28" font-weight="800" letter-spacing="-0.8" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">GPIO_PeriClockControl: which port, ON or OFF?</text>
+<text xml:space="preserve" x="32" y="75" fill="#5d5a52" font-size="14" text-anchor="start" font-weight="500" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pGPIOx holds an address · compare it with each port's base address · the match picks the macro</text>
+<rect x="1234.2" y="25" width="240.79999999999998" height="30" rx="15" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="1231.2" y="22" width="240.79999999999998" height="30" rx="15" fill="#fbe6a2" stroke="#141414" stroke-width="2"/>
+<text x="1351.6" y="42" fill="#141414" font-size="11.5" font-weight="700" letter-spacing="1.6" text-anchor="middle" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">FASTBIT MCU1 · NUCLEO-F446RE</text>
+<rect x="38" y="116" width="430" height="620" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="32" y="110" width="430" height="620" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="50" y="126" width="18" height="18" rx="4" fill="#dfe5ff" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="78" y="141" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">What comes in</text>
+<rect x="74" y="194" width="354" height="90" rx="10" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="70" y="190" width="354" height="90" rx="10" fill="#dfe5ff" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="247.0" y="231.0" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pGPIOx = GPIOA</text>
+<text xml:space="preserve" x="247.0" y="250.0" fill="#141414" font-size="12" text-anchor="middle" font-weight="500" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">an address: 0x4002_0000</text>
+<rect x="74" y="324" width="354" height="90" rx="10" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="70" y="320" width="354" height="90" rx="10" fill="#fbe6a2" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="247.0" y="361.0" fill="#141414" font-size="15" text-anchor="middle" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">EnorDi = ENABLE (1)</text>
+<text xml:space="preserve" x="247.0" y="380.0" fill="#141414" font-size="12" text-anchor="middle" font-weight="500" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">or DISABLE (0)</text>
+<text xml:space="preserve" x="70" y="470" fill="#141414" font-size="13.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">GPIOA is a macro too:</text>
+<text xml:space="preserve" x="70" y="494" fill="#5d5a52" font-size="13.5" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">#define GPIOA ((GPIO_RegDef_t*)GPIOA_BASEADDR)</text>
+<text xml:space="preserve" x="70" y="518" fill="#5d5a52" font-size="13.5" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">so  pGPIOx == GPIOA  compares two addresses,</text>
+<text xml:space="preserve" x="70" y="542" fill="#5d5a52" font-size="13.5" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">not two names.</text>
+<text xml:space="preserve" x="70" y="600" fill="#141414" font-size="13.5" text-anchor="start" font-weight="600" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">Two branches, same ladder:</text>
+<text xml:space="preserve" x="70" y="624" fill="#5d5a52" font-size="13.5" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">ENABLE  → GPIOx_PCLK_EN()  (|=  sets the bit)</text>
+<text xml:space="preserve" x="70" y="648" fill="#5d5a52" font-size="13.5" text-anchor="start" font-weight="400" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">DISABLE → GPIOx_PCLK_DI()  (&amp;= ~ clears it)</text>
+<rect x="496" y="116" width="978" height="620" rx="14" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="490" y="110" width="978" height="620" rx="14" fill="#fffdf7" stroke="#141414" stroke-width="2.5"/>
+<rect x="508" y="126" width="18" height="18" rx="4" fill="#e3dafc" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="536" y="141" fill="#141414" font-size="17.5" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">The if / else-if ladder (ENABLE branch)</text>
+<rect x="520" y="180" width="330" height="64" rx="8" fill="#c8efe0" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="540" y="208" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">if (pGPIOx == GPIOA)</text>
+<text xml:space="preserve" x="540" y="230" fill="#5d5a52" font-size="12" text-anchor="start" font-weight="600" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x4002_0000</text>
+<line x1="850" y1="212" x2="900" y2="212" stroke="#2e8a3c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a2e8a3c)"/>
+<rect x="904" y="180" width="250" height="64" rx="8" fill="#e3dafc" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="1029" y="218" fill="#141414" font-size="14" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIOA_PCLK_EN()</text>
+<line x1="1154" y1="212" x2="1200" y2="212" stroke="#2e8a3c" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a2e8a3c)"/>
+<text xml:space="preserve" x="1210" y="218" fill="#141414" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB1ENR bit 0</text>
+<rect x="1213" y="233" width="104.48" height="22" rx="11" fill="#141414" stroke="#141414" stroke-width="0"/>
+<rect x="1210" y="230" width="104.48" height="22" rx="11" fill="#d6f0c9" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="1262.24" y="246" fill="#141414" font-size="11" text-anchor="middle" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">match → stop</text>
+<rect x="520" y="268" width="330" height="64" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="540" y="296" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">else if (pGPIOx == GPIOB)</text>
+<text xml:space="preserve" x="540" y="318" fill="#5d5a52" font-size="12" text-anchor="start" font-weight="600" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x4002_0400</text>
+<line x1="850" y1="300" x2="900" y2="300" stroke="#5d5a52" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a5d5a52)"/>
+<rect x="904" y="268" width="250" height="64" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="1029" y="306" fill="#141414" font-size="14" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIOB_PCLK_EN()</text>
+<line x1="1154" y1="300" x2="1200" y2="300" stroke="#5d5a52" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a5d5a52)"/>
+<text xml:space="preserve" x="1210" y="306" fill="#5d5a52" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB1ENR bit 1</text>
+<rect x="520" y="356" width="330" height="64" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="540" y="384" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">else if (pGPIOx == GPIOC)</text>
+<text xml:space="preserve" x="540" y="406" fill="#5d5a52" font-size="12" text-anchor="start" font-weight="600" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x4002_0800</text>
+<line x1="850" y1="388" x2="900" y2="388" stroke="#5d5a52" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a5d5a52)"/>
+<rect x="904" y="356" width="250" height="64" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="1029" y="394" fill="#141414" font-size="14" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIOC_PCLK_EN()</text>
+<line x1="1154" y1="388" x2="1200" y2="388" stroke="#5d5a52" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a5d5a52)"/>
+<text xml:space="preserve" x="1210" y="394" fill="#5d5a52" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB1ENR bit 2</text>
+<rect x="520" y="444" width="330" height="64" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="540" y="472" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">else if (pGPIOx == …)</text>
+<rect x="520" y="532" width="330" height="64" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="540" y="560" fill="#141414" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">else if (pGPIOx == GPIOH)</text>
+<text xml:space="preserve" x="540" y="582" fill="#5d5a52" font-size="12" text-anchor="start" font-weight="600" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">0x4002_1C00</text>
+<line x1="850" y1="564" x2="900" y2="564" stroke="#5d5a52" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a5d5a52)"/>
+<rect x="904" y="532" width="250" height="64" rx="8" fill="#fffdf7" stroke="#141414" stroke-width="2"/>
+<text xml:space="preserve" x="1029" y="570" fill="#141414" font-size="14" text-anchor="middle" font-weight="800" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">GPIOH_PCLK_EN()</text>
+<line x1="1154" y1="564" x2="1200" y2="564" stroke="#5d5a52" stroke-width="2.5" stroke-linecap="round" marker-end="url(#a5d5a52)"/>
+<text xml:space="preserve" x="1210" y="570" fill="#5d5a52" font-size="14" text-anchor="start" font-weight="700" font-family="'Space Mono', 'JetBrains Mono', Menlo, Consolas, monospace">AHB1ENR bit 7</text>
+<text xml:space="preserve" x="520" y="650" fill="#2e8a3c" font-size="14" text-anchor="start" font-weight="800" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">pGPIOx = GPIOA → first test is true → bit 0 set → GPIOA clock ON. The rest of the ladder is skipped.</text>
+<text xml:space="preserve" x="520" y="680" fill="#c8452a" font-size="13.5" text-anchor="start" font-weight="700" font-family="'Space Grotesk', 'Inter Tight', Inter, 'Segoe UI', Helvetica, Arial, sans-serif">No match at all (wrong pointer) → nothing happens, so no clock and the port stays dead.</text>
+</svg>

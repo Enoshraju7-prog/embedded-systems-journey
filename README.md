@@ -37,7 +37,7 @@ FastBit MCU1 course order. Board: **NUCLEO-F446RE** (the instructor uses an F407
 | 05 | [Interrupts: vector table, NVIC, EXTI](concepts/05-interrupts/README.md) | vector table · 0x40 + 4n · weak handlers · NVIC · EXTI lines · SYSCFG mux · SYSCFG + EXTI as a team · write-1-to-clear | button → handler path |
 | 06 | [The `volatile` keyword](concepts/06-volatile/README.md) | why optimized code hangs · the 3 cases · pointer placement · not atomic | |
 | 07 | [GPIO](concepts/07-gpio/README.md) | transistors · floating / pull-up / pull-down · push-pull vs open-drain · real pin structure · input/output/AF/analog · MODER · OTYPER · OSPEEDR · PUPDR · IDR · ODR/BSRR · AF table · AFRL/AFRH · RCC_AHB1ENR · what a port is | 8 diagrams |
-| 08 | [Driver development](concepts/08-driver-development/README.md) | 3 layers · CubeIDE project · **device header**: memory/bus/peripheral bases, KB → hex, register structs, number → pointer, RCC struct + reserved-gap trap, RSTR/ENR/LPENR, clock macros · **GPIO driver**: handle + config, 10-function API menu, big picture, **driver bodies**: clock control, bit slots, clear-then-set, AF block, DeInit + do-while(0), practice blanks | 17 diagrams |
+| 08 | [Driver development](concepts/08-driver-development/README.md) | 3 layers · CubeIDE project · **device header**: memory/bus/peripheral bases, KB → hex, register structs, number → pointer, RCC struct + reserved-gap trap, RSTR/ENR/LPENR, clock macros · **GPIO driver**: handle + config, 10-function API menu, big picture, **driver bodies**: clock control, bit slots, clear-then-set, AF block, DeInit + do-while(0), practice blanks | 21 diagrams |
 
 ---
 

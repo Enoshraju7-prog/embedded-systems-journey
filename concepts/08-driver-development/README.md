@@ -1010,6 +1010,8 @@ uint8_t GPIO_ReadFromInputPin(GPIO_RegDef_t *pGPIOx, uint8_t PinNumber)
 
 <sub>📅 2026-12-06 · [day log](../../days/2026-12-06_gpio-periclock-config-macros/README.md)</sub>
 
+![The clock-control ladder](diagrams/periclock-ladder.svg)
+
 **What it does:** asks two questions, then calls one clock macro from the header.
 1. Switch the clock **on** or **off**? (`EnorDi`)
 2. **Which port?** (`pGPIOx`)
@@ -1047,6 +1049,8 @@ void GPIO_PeriClockControl(GPIO_RegDef_t *pGPIOx, uint8_t EnorDi)
 ## Config macros: named values for the form
 
 <sub>📅 2026-12-06 · [day log](../../days/2026-12-06_gpio-periclock-config-macros/README.md)</sub>
+
+![Why interrupts need input mode](diagrams/input-path-exti.svg)
 
 **Why:** `main.c` should write `GPIO_MODE_OUT`, not a mystery `1`. These live in **`stm32f446xx_gpio_driver.h`** (GPIO-only), unlike `ENABLE`/`SET` which every driver shares.
 
@@ -1245,6 +1249,8 @@ GPIO_Init(&tx);   /* → MODER bits 5:4 = 10, AFR[0] bits 11:8 = 0111 */
 
 <sub>📅 2026-12-07 · [day log](../../days/2026-12-07_gpio-init-af-deinit/README.md) · my doubt: "how can I decide `led.GPIO_PinConfig.GPIO_…` without your help?"</sub>
 
+![Writing a member path](diagrams/member-path.svg)
+
 **Don't memorise names. Follow the map: the structs I typed.**
 
 1. **What is my variable?** `GPIO_Handle_t led;` → open `GPIO_Handle_t`
@@ -1269,6 +1275,8 @@ led                         ← the folder (GPIO_Handle_t)
 ## GPIO_DeInit and the do-while(0) macro
 
 <sub>📅 2026-12-07 · [day log](../../days/2026-12-07_gpio-init-af-deinit/README.md) · my doubt: "do-while got it, but why does `{ }` break if/else?"</sub>
+
+![DeInit reset pulse and do-while](diagrams/deinit-reset.svg)
 
 **What it does:** puts every register of a port back to its reset value, using the **reset switch** RCC_AHB1RSTR (same bit numbers as AHB1ENR, [RSTR/ENR/LPENR](#rstr-enr-lpenr-same-bits-three-jobs)).
 → **Set, then clear:** writing 1 *holds* the port in reset. 1 → 0 = press and release
